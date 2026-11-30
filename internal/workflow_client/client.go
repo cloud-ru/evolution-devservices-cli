@@ -50,6 +50,8 @@ type APIClient struct {
 
 	ApplicationSpaceAPI *ApplicationSpaceAPIService
 
+	DatabasesAPI *DatabasesAPIService
+
 	PipelinesAPI *PipelinesAPIService
 
 	ServicesAPI *ServicesAPIService
@@ -74,6 +76,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 
 	// API Services
 	c.ApplicationSpaceAPI = (*ApplicationSpaceAPIService)(&c.common)
+	c.DatabasesAPI = (*DatabasesAPIService)(&c.common)
 	c.PipelinesAPI = (*PipelinesAPIService)(&c.common)
 	c.ServicesAPI = (*ServicesAPIService)(&c.common)
 	c.WorkflowsAPI = (*WorkflowsAPIService)(&c.common)
