@@ -76,6 +76,13 @@ Class | Method | HTTP request | Description
 *ApplicationSpaceAPI* | [**GetApplicationSpace**](docs/ApplicationSpaceAPI.md#getapplicationspace) | **Get** /project/{project_id}/space/{space_id} | Get application space
 *ApplicationSpaceAPI* | [**ListApplicationSpaces**](docs/ApplicationSpaceAPI.md#listapplicationspaces) | **Get** /project/{project_id}/space/list | List application spaces
 *ApplicationSpaceAPI* | [**UpdateApplicationSpace**](docs/ApplicationSpaceAPI.md#updateapplicationspace) | **Patch** /project/{project_id}/space/{space_id} | Update application space
+*DatabasesAPI* | [**BindApplicationDatabase**](docs/DatabasesAPI.md#bindapplicationdatabase) | **Patch** /project/{project_id}/application-db/{db_id} | Bind application database to a space
+*DatabasesAPI* | [**CreateApplicationDatabase**](docs/DatabasesAPI.md#createapplicationdatabase) | **Post** /project/{project_id}/application-db | Create application database
+*DatabasesAPI* | [**DeleteApplicationDatabase**](docs/DatabasesAPI.md#deleteapplicationdatabase) | **Delete** /project/{project_id}/application-db/{db_id} | Delete application database
+*DatabasesAPI* | [**GetApplicationDatabase**](docs/DatabasesAPI.md#getapplicationdatabase) | **Get** /project/{project_id}/application-db/{db_id} | Get application database
+*DatabasesAPI* | [**GetApplicationDatabaseDSN**](docs/DatabasesAPI.md#getapplicationdatabasedsn) | **Get** /project/{project_id}/application-db/{db_id}/dsn | Get application database connection string
+*DatabasesAPI* | [**ListApplicationDatabases**](docs/DatabasesAPI.md#listapplicationdatabases) | **Get** /project/{project_id}/application-db/list | List application databases
+*DatabasesAPI* | [**ResetApplicationDatabasePassword**](docs/DatabasesAPI.md#resetapplicationdatabasepassword) | **Post** /project/{project_id}/application-db/{db_id}/reset | Reset application database password
 *PipelinesAPI* | [**CreateVariable**](docs/PipelinesAPI.md#createvariable) | **Post** /project/{project_id}/pipeline/{pipeline_id}/variable | Create variable
 *PipelinesAPI* | [**DeleteVariable**](docs/PipelinesAPI.md#deletevariable) | **Delete** /project/{project_id}/pipeline/{pipeline_id}/variable | Delete variable
 *PipelinesAPI* | [**GetJob**](docs/PipelinesAPI.md#getjob) | **Get** /project/{project_id}/job/{job_id} | Get job
@@ -110,6 +117,7 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelApplication](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelApplication.md)
+ - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelApplicationDB](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelApplicationDB.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelApplicationSpace](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelApplicationSpace.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelConfigStorageType](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelConfigStorageType.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelDeployment](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelDeployment.md)
@@ -125,6 +133,8 @@ Class | Method | HTTP request | Description
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceCreate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceCreate.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceUpdate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceUpdate.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationUpdate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationUpdate.md)
+ - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbCreate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbCreate.md)
+ - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbUpdate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbUpdate.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestJobLogList](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestJobLogList.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableCreate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableCreate.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableUpdate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableUpdate.md)
@@ -135,6 +145,11 @@ Class | Method | HTTP request | Description
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceList](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceList.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate.md)
+ - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbCreate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbCreate.md)
+ - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGet](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGet.md)
+ - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN.md)
+ - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbList](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbList.md)
+ - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseClone](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseClone.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseDeploymentCreate](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseDeploymentCreate.md)
  - [GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseDeploymentList](docs/GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseDeploymentList.md)
