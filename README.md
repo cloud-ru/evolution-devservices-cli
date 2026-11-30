@@ -84,6 +84,14 @@ eds wf space show <id>                                show an application space
 eds wf space update <id> --name <name>                update an application space
 eds wf space delete <id>                              delete an application space
 
+eds wf db list [--space-id S] [--search S] [--sort ...] [--limit N] [--offset N]  list databases in a space
+eds wf db create <name> [--space-id S]               create a managed database (Default space if omitted)
+eds wf db show <id>                                  show a database
+eds wf db bind <id> --space-id <S>                   bind (move) a database to another space
+eds wf db reset-password <id>                        reset the database user password
+eds wf db dsn <id>                                   get the connection string with its password (secret)
+eds wf db delete <id>                                delete a database, its user and password
+
 eds wf variable list --pipeline-id <id>               list variables for a pipeline
 eds wf variable create <name> <value> --pipeline-id   create a variable
 eds wf variable update <name> <value> --pipeline-id     update a variable
@@ -179,6 +187,34 @@ eds wf app show "$APP_ID" --json | jq -r '.run.stages[].jobs[] | select(.status=
 `eds wf run` and `eds wf job` are the lower-level primitives behind `eds wf
 app show` — use them directly when you need to inspect or control a
 particular run (e.g. `eds wf run stop`) or stream job logs (`eds wf job logs`).
+
+## Managed databases (agent scenario)
+
+An agent can provision and wire up a managed DBaaS database without the UI:
+create it, bind it to the space its application lives in, then read the DSN
+and pass it to the application as a variable.
+
+```bash
+export EDS_API_KEY="..."
+export EDS_PROJECT_ID="..."
+
+# 1. Find the space of the service you are wiring the database to.
+SPACE_ID=$(eds wf app show "$APP_ID" --json | jq -r '.space_id')
+
+# 2. Create the database (prints its id).
+DB_ID=$(eds wf db create orders --space-id "$SPACE_ID" --json | jq -r '.id')
+
+# 3. If the database already existed, bind it to that service's space instead:
+eds wf db bind "$DB_ID" --space-id "$SPACE_ID"
+
+# 4. Read the connection string (contains the password — never log it).
+DSN=$(eds wf db dsn "$DB_ID" --json | jq -r '.dsn')
+```
+
+`eds wf db list`, `show`, `reset-password` and `delete` provide the remaining
+operations. The same endpoints are available in the public API under
+`/public-api/v1/project/{project_id}/application-db` (tag `databases`); each
+CLI command maps to one public API method.
 
 ## File upload / push
 

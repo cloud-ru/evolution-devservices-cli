@@ -83,14 +83,21 @@ the API client and printer.
   (falls back to listing + case-insensitive name match when the arg doesn't
   look like a UUID). `login.go` accepts `--api-key` plus optional product URLs.
 - `cmd/wf.go` — the `eds wf` parent command; just groups `newAppCmd()`,
-  `newRunCmd()`, `newJobCmd()` as children. Doesn't hold any logic itself.
+  `newRunCmd()`, `newJobCmd()`, `newSpaceCmd()`, `newDBCmd()`,
+  `newVariableCmd()` and `newPipelineCmd()` as children. Doesn't hold any
+  logic itself.
 - `cmd/app.go`, `cmd/run.go`, `cmd/job.go` — Workflow Studio subcommand
   trees, nested under `eds wf`. `app.go` holds `eds wf app create|list|show|
   update|delete|deploy|deployments` (an **application** wires a
   repo+branch to a deploy pipeline; a **deployment** runs that pipeline and
   publishes it). `app create --repository` reuses `resolveRepoID` from
   `repo.go` to accept either a Repo-product UUID or name. `run.go`/`job.go`
-  are the lower-level primitives behind it.
+  are the lower-level primitives behind it. `db.go` holds `eds wf db
+  list|create|show|bind|reset-password|dsn|delete`: managed DBaaS databases
+  attached to application spaces. "Bind" moves a database to a space
+  (`--space-id`), and `dsn` returns the connection string containing the
+  password, so agents must not log it. `space.go`, `variable.go` and
+  `pipeline.go` are the remaining Workflow Studio subcommand trees.
   Note (observed empirically, not documented in the spec): `application.status`
   and `application.run.status` are separate lifecycles. Creating an
   application auto-triggers its first run; even after `run.status` reaches

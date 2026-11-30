@@ -1,6 +1,6 @@
 ---
 name: evolution-devservices-cli
-description: Manage cloud.ru developer tools products via the `eds` CLI — git repositories (Repo product, "eds repo") and deploy/publish pipelines (Workflow Studio product, "eds wf"). Use when the user asks to list, create, inspect, delete or clone repositories, to push/pull code, or to create/deploy/monitor a Workflow Studio application.
+description: Manage cloud.ru developer tools products via the `eds` CLI — git repositories (Repo product, "eds repo"), deploy/publish pipelines and managed databases (Workflow Studio product, "eds wf"). Use when the user asks to list, create, inspect, delete or clone repositories, to push/pull code, to create/deploy/monitor a Workflow Studio application, or to create/bind/inspect a managed database and obtain its connection string.
 ---
 
 # Evolution DevServices CLI (eds) — Agent Skill
@@ -17,8 +17,9 @@ It produces stable JSON output, accepts configuration through environment
 variables, and is safe to invoke from automation.
 
 This skill teaches an AI agent how to drive the CLI for the common
-tasks: repository discovery/creation/inspection/deletion/cloning, and
-Workflow Studio application creation/deployment/monitoring.
+tasks: repository discovery/creation/inspection/deletion/cloning, Workflow
+Studio application creation/deployment/monitoring, and managed database
+provisioning/binding/connection-string retrieval.
 
 ## When to use this skill
 
@@ -39,10 +40,17 @@ user wants to:
   live URL once it succeeds),
 - inspect or control a specific pipeline run or job (stop, retry, read logs).
 
+Reach for `eds wf db *` whenever the user wants to:
+
+- **create a managed DBaaS database** for a service,
+- **bind (move) a database to the application space** that service lives in,
+- read the database's **connection string (DSN)** and hand it to the service,
+- list, inspect, reset the password of, or delete a managed database.
+
 Use `eds config` to inspect the active configuration / project id.
 
-Do **not** use `eds` for non-git, non-deploy operations (model cards,
-datasets, merge requests). Those are out of scope for this CLI.
+Do **not** use `eds` for non-git, non-deploy, non-database operations (model
+cards, datasets, merge requests). Those are out of scope for this CLI.
 
 ## Tool contract
 
@@ -76,6 +84,13 @@ Errors go to stderr and the process exits non-zero.
 | `eds wf space show <id>`                                                                                                         | Show an application space                                                                                                                                   |
 | `eds wf space update <id> --name <name>`                                                                                         | Update an application space                                                                                                                                 |
 | `eds wf space delete <id>`                                                                                                       | Delete an application space                                                                                                                                 |
+| `eds wf db list [--space-id S] [--search S] [--sort created_at_asc\|created_at_desc] [--limit N] [--offset N]`                   | List databases in an application space                                                                                                                      |
+| `eds wf db create <name> [--space-id S]`                                                                                         | Create a managed database (Default space if omitted); prints its id                                                                                         |
+| `eds wf db show <id>`                                                                                                            | Show a database                                                                                                                                             |
+| `eds wf db bind <id> --space-id <S>`                                                                                             | Bind (move) a database to another application space                                                                                                        |
+| `eds wf db reset-password <id>`                                                                                                  | Reset the database user password                                                                                                                           |
+| `eds wf db dsn <id>`                                                                                                             | Get the connection string with its password (secret — do not log)                                                                                           |
+| `eds wf db delete <id>`                                                                                                          | Delete a database, its user and password (irreversible)                                                                                                    |
 | `eds wf variable list --pipeline-id <id>`                                                                                        | List variables for a pipeline                                                                                                                               |
 | `eds wf variable create <name> <value> --pipeline-id <id>`                                                                          | Create a pipeline variable                                                                                                                                  |
 | `eds wf variable update <name> <value> --pipeline-id <id>`                                                                          | Update a pipeline variable                                                                                                                                  |
@@ -269,6 +284,34 @@ echo "url: $URL"
 To redeploy later (e.g. after a new push), skip straight to `eds wf app
 deploy "$APP_ID"` — the application already exists.
 
+### Create a managed database and wire it to a service
+
+Use the public API behind `eds wf db` instead of the UI. A database belongs
+to an application space, so "bind to a service" means moving it into the
+space where that service's application lives.
+
+```bash
+export EDS_API_KEY=...
+export EDS_PROJECT_ID=...
+
+# 1. Find the service's space (from its application).
+SPACE_ID=$(eds wf app show "$APP_ID" --json | jq -r '.space_id')
+
+# 2. Create the database and remember its id.
+DB_ID=$(eds wf db create orders --space-id "$SPACE_ID" --json | jq -r '.id')
+
+# 3. If the database already exists, bind it to that space instead.
+eds wf db bind "$DB_ID" --space-id "$SPACE_ID"
+
+# 4. Get the connection string. It contains the password: keep it out of
+#    logs and pass it to the service through a secret/variable.
+DSN=$(eds wf db dsn "$DB_ID" --json | jq -r '.dsn')
+```
+
+`eds wf db list`, `show`, `reset-password`, and `delete` cover the remaining
+operations. Do not retry `reset-password`/`delete` blindly: mutations are
+serialized per database and a concurrent operation returns 409 Conflict.
+
 ### Dockerfile requirements for Workflow Studio (Container Apps)
 
 The runtime executes containers as **non-root with a read-only-ish root
@@ -325,6 +368,8 @@ exit=1
 ## Limits and non-features
 
 - Only `type=git` repositories are created (model/dataset are out of scope).
+- `eds wf db dsn` returns the database password. Never echo it into logs or
+  tool output that is shown to other users; pass it straight to the service.
 - `--ssh` requires the host's SSH public key to be registered separately
   (not handled by this CLI).
 - No custom upload mechanism: use `git push` after `eds repo clone`.
