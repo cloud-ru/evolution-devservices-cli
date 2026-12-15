@@ -27,11 +27,11 @@ type PipelinesAPICreateVariableRequest struct {
 	ApiService *PipelinesAPIService
 	projectId  string
 	pipelineId string
-	request    *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableCreate
+	request    *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestVariableCreate
 }
 
 // Request body
-func (r PipelinesAPICreateVariableRequest) Request(request GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableCreate) PipelinesAPICreateVariableRequest {
+func (r PipelinesAPICreateVariableRequest) Request(request GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestVariableCreate) PipelinesAPICreateVariableRequest {
 	r.request = &request
 	return r
 }
@@ -139,7 +139,7 @@ func (a *PipelinesAPIService) CreateVariableExecute(r PipelinesAPICreateVariable
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -150,7 +150,7 @@ func (a *PipelinesAPIService) CreateVariableExecute(r PipelinesAPICreateVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -161,7 +161,7 @@ func (a *PipelinesAPIService) CreateVariableExecute(r PipelinesAPICreateVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -172,7 +172,7 @@ func (a *PipelinesAPIService) CreateVariableExecute(r PipelinesAPICreateVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsConflict
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsConflict
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -183,7 +183,7 @@ func (a *PipelinesAPIService) CreateVariableExecute(r PipelinesAPICreateVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -314,7 +314,7 @@ func (a *PipelinesAPIService) DeleteVariableExecute(r PipelinesAPIDeleteVariable
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -325,7 +325,7 @@ func (a *PipelinesAPIService) DeleteVariableExecute(r PipelinesAPIDeleteVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -336,7 +336,7 @@ func (a *PipelinesAPIService) DeleteVariableExecute(r PipelinesAPIDeleteVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -347,7 +347,7 @@ func (a *PipelinesAPIService) DeleteVariableExecute(r PipelinesAPIDeleteVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -369,7 +369,7 @@ type PipelinesAPIGetJobRequest struct {
 	jobId      string
 }
 
-func (r PipelinesAPIGetJobRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseJobGet, *http.Response, error) {
+func (r PipelinesAPIGetJobRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobGet, *http.Response, error) {
 	return r.ApiService.GetJobExecute(r)
 }
 
@@ -394,13 +394,13 @@ func (a *PipelinesAPIService) GetJob(ctx context.Context, projectId string, jobI
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseJobGet
-func (a *PipelinesAPIService) GetJobExecute(r PipelinesAPIGetJobRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseJobGet, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobGet
+func (a *PipelinesAPIService) GetJobExecute(r PipelinesAPIGetJobRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobGet, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseJobGet
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobGet
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.GetJob")
@@ -470,7 +470,7 @@ func (a *PipelinesAPIService) GetJobExecute(r PipelinesAPIGetJobRequest) (*GitSb
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -481,7 +481,7 @@ func (a *PipelinesAPIService) GetJobExecute(r PipelinesAPIGetJobRequest) (*GitSb
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -492,7 +492,7 @@ func (a *PipelinesAPIService) GetJobExecute(r PipelinesAPIGetJobRequest) (*GitSb
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -503,7 +503,7 @@ func (a *PipelinesAPIService) GetJobExecute(r PipelinesAPIGetJobRequest) (*GitSb
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -532,16 +532,16 @@ type PipelinesAPIGetJobLogsRequest struct {
 	ApiService *PipelinesAPIService
 	projectId  string
 	jobId      string
-	request    *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestJobLogList
+	request    *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestJobLogList
 }
 
 // Request body
-func (r PipelinesAPIGetJobLogsRequest) Request(request GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestJobLogList) PipelinesAPIGetJobLogsRequest {
+func (r PipelinesAPIGetJobLogsRequest) Request(request GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestJobLogList) PipelinesAPIGetJobLogsRequest {
 	r.request = &request
 	return r
 }
 
-func (r PipelinesAPIGetJobLogsRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseJobLogList, *http.Response, error) {
+func (r PipelinesAPIGetJobLogsRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobLogList, *http.Response, error) {
 	return r.ApiService.GetJobLogsExecute(r)
 }
 
@@ -566,13 +566,13 @@ func (a *PipelinesAPIService) GetJobLogs(ctx context.Context, projectId string, 
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseJobLogList
-func (a *PipelinesAPIService) GetJobLogsExecute(r PipelinesAPIGetJobLogsRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseJobLogList, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobLogList
+func (a *PipelinesAPIService) GetJobLogsExecute(r PipelinesAPIGetJobLogsRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobLogList, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseJobLogList
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobLogList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.GetJobLogs")
@@ -647,7 +647,7 @@ func (a *PipelinesAPIService) GetJobLogsExecute(r PipelinesAPIGetJobLogsRequest)
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -658,7 +658,7 @@ func (a *PipelinesAPIService) GetJobLogsExecute(r PipelinesAPIGetJobLogsRequest)
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -669,7 +669,7 @@ func (a *PipelinesAPIService) GetJobLogsExecute(r PipelinesAPIGetJobLogsRequest)
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -680,7 +680,7 @@ func (a *PipelinesAPIService) GetJobLogsExecute(r PipelinesAPIGetJobLogsRequest)
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -711,7 +711,7 @@ type PipelinesAPIGetPipelineRequest struct {
 	pipelineId string
 }
 
-func (r PipelinesAPIGetPipelineRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineGet, *http.Response, error) {
+func (r PipelinesAPIGetPipelineRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineGet, *http.Response, error) {
 	return r.ApiService.GetPipelineExecute(r)
 }
 
@@ -736,13 +736,13 @@ func (a *PipelinesAPIService) GetPipeline(ctx context.Context, projectId string,
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineGet
-func (a *PipelinesAPIService) GetPipelineExecute(r PipelinesAPIGetPipelineRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineGet, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineGet
+func (a *PipelinesAPIService) GetPipelineExecute(r PipelinesAPIGetPipelineRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineGet, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineGet
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineGet
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.GetPipeline")
@@ -812,7 +812,7 @@ func (a *PipelinesAPIService) GetPipelineExecute(r PipelinesAPIGetPipelineReques
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -823,7 +823,7 @@ func (a *PipelinesAPIService) GetPipelineExecute(r PipelinesAPIGetPipelineReques
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -834,7 +834,7 @@ func (a *PipelinesAPIService) GetPipelineExecute(r PipelinesAPIGetPipelineReques
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -845,7 +845,7 @@ func (a *PipelinesAPIService) GetPipelineExecute(r PipelinesAPIGetPipelineReques
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -876,7 +876,7 @@ type PipelinesAPIGetRunRequest struct {
 	runId      string
 }
 
-func (r PipelinesAPIGetRunRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseRunGet, *http.Response, error) {
+func (r PipelinesAPIGetRunRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseRunGet, *http.Response, error) {
 	return r.ApiService.GetRunExecute(r)
 }
 
@@ -901,13 +901,13 @@ func (a *PipelinesAPIService) GetRun(ctx context.Context, projectId string, runI
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseRunGet
-func (a *PipelinesAPIService) GetRunExecute(r PipelinesAPIGetRunRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseRunGet, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseRunGet
+func (a *PipelinesAPIService) GetRunExecute(r PipelinesAPIGetRunRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseRunGet, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseRunGet
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseRunGet
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.GetRun")
@@ -977,7 +977,7 @@ func (a *PipelinesAPIService) GetRunExecute(r PipelinesAPIGetRunRequest) (*GitSb
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -988,7 +988,7 @@ func (a *PipelinesAPIService) GetRunExecute(r PipelinesAPIGetRunRequest) (*GitSb
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -999,7 +999,7 @@ func (a *PipelinesAPIService) GetRunExecute(r PipelinesAPIGetRunRequest) (*GitSb
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1010,7 +1010,7 @@ func (a *PipelinesAPIService) GetRunExecute(r PipelinesAPIGetRunRequest) (*GitSb
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1061,7 +1061,7 @@ func (r PipelinesAPIListJobsRequest) Offset(offset int) PipelinesAPIListJobsRequ
 	return r
 }
 
-func (r PipelinesAPIListJobsRequest) Execute() ([]GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelJob, *http.Response, error) {
+func (r PipelinesAPIListJobsRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobList, *http.Response, error) {
 	return r.ApiService.ListJobsExecute(r)
 }
 
@@ -1084,13 +1084,13 @@ func (a *PipelinesAPIService) ListJobs(ctx context.Context, projectId string) Pi
 
 // Execute executes the request
 //
-//	@return []GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelJob
-func (a *PipelinesAPIService) ListJobsExecute(r PipelinesAPIListJobsRequest) ([]GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelJob, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobList
+func (a *PipelinesAPIService) ListJobsExecute(r PipelinesAPIListJobsRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobList, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue []GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationModelJob
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseJobList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.ListJobs")
@@ -1169,7 +1169,7 @@ func (a *PipelinesAPIService) ListJobsExecute(r PipelinesAPIListJobsRequest) ([]
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1180,7 +1180,7 @@ func (a *PipelinesAPIService) ListJobsExecute(r PipelinesAPIListJobsRequest) ([]
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1191,7 +1191,7 @@ func (a *PipelinesAPIService) ListJobsExecute(r PipelinesAPIListJobsRequest) ([]
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1202,7 +1202,7 @@ func (a *PipelinesAPIService) ListJobsExecute(r PipelinesAPIListJobsRequest) ([]
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1267,7 +1267,7 @@ func (r PipelinesAPIListPipelinesRequest) Sort(sort string) PipelinesAPIListPipe
 	return r
 }
 
-func (r PipelinesAPIListPipelinesRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineList, *http.Response, error) {
+func (r PipelinesAPIListPipelinesRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineList, *http.Response, error) {
 	return r.ApiService.ListPipelinesExecute(r)
 }
 
@@ -1290,13 +1290,13 @@ func (a *PipelinesAPIService) ListPipelines(ctx context.Context, projectId strin
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineList
-func (a *PipelinesAPIService) ListPipelinesExecute(r PipelinesAPIListPipelinesRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineList, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineList
+func (a *PipelinesAPIService) ListPipelinesExecute(r PipelinesAPIListPipelinesRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineList, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineList
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.ListPipelines")
@@ -1380,7 +1380,7 @@ func (a *PipelinesAPIService) ListPipelinesExecute(r PipelinesAPIListPipelinesRe
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1391,7 +1391,7 @@ func (a *PipelinesAPIService) ListPipelinesExecute(r PipelinesAPIListPipelinesRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1402,7 +1402,7 @@ func (a *PipelinesAPIService) ListPipelinesExecute(r PipelinesAPIListPipelinesRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1413,7 +1413,7 @@ func (a *PipelinesAPIService) ListPipelinesExecute(r PipelinesAPIListPipelinesRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1485,7 +1485,7 @@ func (r PipelinesAPIListRunsRequest) Offset(offset int) PipelinesAPIListRunsRequ
 	return r
 }
 
-func (r PipelinesAPIListRunsRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseRunList, *http.Response, error) {
+func (r PipelinesAPIListRunsRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseRunList, *http.Response, error) {
 	return r.ApiService.ListRunsExecute(r)
 }
 
@@ -1508,13 +1508,13 @@ func (a *PipelinesAPIService) ListRuns(ctx context.Context, projectId string) Pi
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseRunList
-func (a *PipelinesAPIService) ListRunsExecute(r PipelinesAPIListRunsRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseRunList, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseRunList
+func (a *PipelinesAPIService) ListRunsExecute(r PipelinesAPIListRunsRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseRunList, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseRunList
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseRunList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.ListRuns")
@@ -1601,7 +1601,7 @@ func (a *PipelinesAPIService) ListRunsExecute(r PipelinesAPIListRunsRequest) (*G
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1612,7 +1612,7 @@ func (a *PipelinesAPIService) ListRunsExecute(r PipelinesAPIListRunsRequest) (*G
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1623,7 +1623,7 @@ func (a *PipelinesAPIService) ListRunsExecute(r PipelinesAPIListRunsRequest) (*G
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1634,7 +1634,7 @@ func (a *PipelinesAPIService) ListRunsExecute(r PipelinesAPIListRunsRequest) (*G
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1665,7 +1665,7 @@ type PipelinesAPIListVariablesRequest struct {
 	pipelineId string
 }
 
-func (r PipelinesAPIListVariablesRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseVariableList, *http.Response, error) {
+func (r PipelinesAPIListVariablesRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseVariableList, *http.Response, error) {
 	return r.ApiService.ListVariablesExecute(r)
 }
 
@@ -1690,13 +1690,13 @@ func (a *PipelinesAPIService) ListVariables(ctx context.Context, projectId strin
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseVariableList
-func (a *PipelinesAPIService) ListVariablesExecute(r PipelinesAPIListVariablesRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseVariableList, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseVariableList
+func (a *PipelinesAPIService) ListVariablesExecute(r PipelinesAPIListVariablesRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseVariableList, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseVariableList
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseVariableList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.ListVariables")
@@ -1766,7 +1766,7 @@ func (a *PipelinesAPIService) ListVariablesExecute(r PipelinesAPIListVariablesRe
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1777,7 +1777,7 @@ func (a *PipelinesAPIService) ListVariablesExecute(r PipelinesAPIListVariablesRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1788,7 +1788,7 @@ func (a *PipelinesAPIService) ListVariablesExecute(r PipelinesAPIListVariablesRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1799,7 +1799,7 @@ func (a *PipelinesAPIService) ListVariablesExecute(r PipelinesAPIListVariablesRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1837,7 +1837,7 @@ func (r PipelinesAPIRunPipelineRequest) Branch(branch string) PipelinesAPIRunPip
 	return r
 }
 
-func (r PipelinesAPIRunPipelineRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineRun, *http.Response, error) {
+func (r PipelinesAPIRunPipelineRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineRun, *http.Response, error) {
 	return r.ApiService.RunPipelineExecute(r)
 }
 
@@ -1862,13 +1862,13 @@ func (a *PipelinesAPIService) RunPipeline(ctx context.Context, projectId string,
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineRun
-func (a *PipelinesAPIService) RunPipelineExecute(r PipelinesAPIRunPipelineRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineRun, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineRun
+func (a *PipelinesAPIService) RunPipelineExecute(r PipelinesAPIRunPipelineRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineRun, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponsePipelineRun
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponsePipelineRun
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PipelinesAPIService.RunPipeline")
@@ -1942,7 +1942,7 @@ func (a *PipelinesAPIService) RunPipelineExecute(r PipelinesAPIRunPipelineReques
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1953,7 +1953,7 @@ func (a *PipelinesAPIService) RunPipelineExecute(r PipelinesAPIRunPipelineReques
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1964,7 +1964,7 @@ func (a *PipelinesAPIService) RunPipelineExecute(r PipelinesAPIRunPipelineReques
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1975,7 +1975,7 @@ func (a *PipelinesAPIService) RunPipelineExecute(r PipelinesAPIRunPipelineReques
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2107,7 +2107,7 @@ func (a *PipelinesAPIService) StopJobExecute(r PipelinesAPIStopJobRequest) (map[
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2118,7 +2118,7 @@ func (a *PipelinesAPIService) StopJobExecute(r PipelinesAPIStopJobRequest) (map[
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2129,7 +2129,7 @@ func (a *PipelinesAPIService) StopJobExecute(r PipelinesAPIStopJobRequest) (map[
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2140,7 +2140,7 @@ func (a *PipelinesAPIService) StopJobExecute(r PipelinesAPIStopJobRequest) (map[
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2272,7 +2272,7 @@ func (a *PipelinesAPIService) StopRunExecute(r PipelinesAPIStopRunRequest) (map[
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2283,7 +2283,7 @@ func (a *PipelinesAPIService) StopRunExecute(r PipelinesAPIStopRunRequest) (map[
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2294,7 +2294,7 @@ func (a *PipelinesAPIService) StopRunExecute(r PipelinesAPIStopRunRequest) (map[
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2305,7 +2305,7 @@ func (a *PipelinesAPIService) StopRunExecute(r PipelinesAPIStopRunRequest) (map[
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2335,7 +2335,7 @@ type PipelinesAPIUpdateVariableRequest struct {
 	projectId  string
 	pipelineId string
 	name       *string
-	request    *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableUpdate
+	request    *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestVariableUpdate
 }
 
 // Variable name
@@ -2345,7 +2345,7 @@ func (r PipelinesAPIUpdateVariableRequest) Name(name string) PipelinesAPIUpdateV
 }
 
 // Request body
-func (r PipelinesAPIUpdateVariableRequest) Request(request GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableUpdate) PipelinesAPIUpdateVariableRequest {
+func (r PipelinesAPIUpdateVariableRequest) Request(request GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestVariableUpdate) PipelinesAPIUpdateVariableRequest {
 	r.request = &request
 	return r
 }
@@ -2457,7 +2457,7 @@ func (a *PipelinesAPIService) UpdateVariableExecute(r PipelinesAPIUpdateVariable
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2468,7 +2468,7 @@ func (a *PipelinesAPIService) UpdateVariableExecute(r PipelinesAPIUpdateVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2479,7 +2479,7 @@ func (a *PipelinesAPIService) UpdateVariableExecute(r PipelinesAPIUpdateVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2490,7 +2490,7 @@ func (a *PipelinesAPIService) UpdateVariableExecute(r PipelinesAPIUpdateVariable
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

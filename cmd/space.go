@@ -39,9 +39,6 @@ func newSpaceListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			resp, _, err := ctx.WorkflowClient.ApplicationSpaceAPI.ListApplicationSpaces(cmd.Context(), ctx.ProjectID).
 				Search(search).
@@ -76,15 +73,13 @@ func newSpaceCreateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if name == "" {
 				return fmt.Errorf("--name is required")
 			}
 
 			resp, _, err := ctx.WorkflowClient.ApplicationSpaceAPI.CreateApplicationSpace(cmd.Context(), ctx.ProjectID).
-				Request(workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceCreate{
+				Request(workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationSpaceCreate{
 					Name: name,
 				}).
 				Execute()
@@ -109,9 +104,6 @@ func newSpaceShowCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
 				return err
 			}
 
@@ -141,15 +133,13 @@ func newSpaceUpdateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if name == "" {
 				return fmt.Errorf("--name is required")
 			}
 
 			resp, _, err := ctx.WorkflowClient.ApplicationSpaceAPI.UpdateApplicationSpace(cmd.Context(), ctx.ProjectID, args[0]).
-				Request(workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceUpdate{
+				Request(workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationSpaceUpdate{
 					Name: name,
 				}).
 				Execute()
@@ -174,9 +164,6 @@ func newSpaceDeleteCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
 				return err
 			}
 

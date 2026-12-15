@@ -35,9 +35,6 @@ func newPipelineListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			resp, _, err := ctx.WorkflowClient.PipelinesAPI.ListPipelines(cmd.Context(), ctx.ProjectID).
 				Search(search).
@@ -69,9 +66,6 @@ func newPipelineShowCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
 				return err
 			}
 

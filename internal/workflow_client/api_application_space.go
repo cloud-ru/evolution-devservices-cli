@@ -26,16 +26,16 @@ type ApplicationSpaceAPICreateApplicationSpaceRequest struct {
 	ctx        context.Context
 	ApiService *ApplicationSpaceAPIService
 	projectId  string
-	request    *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceCreate
+	request    *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationSpaceCreate
 }
 
 // Request body
-func (r ApplicationSpaceAPICreateApplicationSpaceRequest) Request(request GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceCreate) ApplicationSpaceAPICreateApplicationSpaceRequest {
+func (r ApplicationSpaceAPICreateApplicationSpaceRequest) Request(request GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationSpaceCreate) ApplicationSpaceAPICreateApplicationSpaceRequest {
 	r.request = &request
 	return r
 }
 
-func (r ApplicationSpaceAPICreateApplicationSpaceRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceCreate, *http.Response, error) {
+func (r ApplicationSpaceAPICreateApplicationSpaceRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceCreate, *http.Response, error) {
 	return r.ApiService.CreateApplicationSpaceExecute(r)
 }
 
@@ -58,13 +58,13 @@ func (a *ApplicationSpaceAPIService) CreateApplicationSpace(ctx context.Context,
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceCreate
-func (a *ApplicationSpaceAPIService) CreateApplicationSpaceExecute(r ApplicationSpaceAPICreateApplicationSpaceRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceCreate, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceCreate
+func (a *ApplicationSpaceAPIService) CreateApplicationSpaceExecute(r ApplicationSpaceAPICreateApplicationSpaceRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceCreate, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceCreate
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceCreate
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationSpaceAPIService.CreateApplicationSpace")
@@ -138,7 +138,7 @@ func (a *ApplicationSpaceAPIService) CreateApplicationSpaceExecute(r Application
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -149,7 +149,7 @@ func (a *ApplicationSpaceAPIService) CreateApplicationSpaceExecute(r Application
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -160,7 +160,7 @@ func (a *ApplicationSpaceAPIService) CreateApplicationSpaceExecute(r Application
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsConflict
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsConflict
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -171,7 +171,7 @@ func (a *ApplicationSpaceAPIService) CreateApplicationSpaceExecute(r Application
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -300,7 +300,7 @@ func (a *ApplicationSpaceAPIService) DeleteApplicationSpaceExecute(r Application
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -311,7 +311,7 @@ func (a *ApplicationSpaceAPIService) DeleteApplicationSpaceExecute(r Application
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -322,7 +322,7 @@ func (a *ApplicationSpaceAPIService) DeleteApplicationSpaceExecute(r Application
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -333,7 +333,7 @@ func (a *ApplicationSpaceAPIService) DeleteApplicationSpaceExecute(r Application
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsConflict
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsConflict
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -344,7 +344,7 @@ func (a *ApplicationSpaceAPIService) DeleteApplicationSpaceExecute(r Application
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -366,7 +366,7 @@ type ApplicationSpaceAPIGetApplicationSpaceRequest struct {
 	spaceId    string
 }
 
-func (r ApplicationSpaceAPIGetApplicationSpaceRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet, *http.Response, error) {
+func (r ApplicationSpaceAPIGetApplicationSpaceRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet, *http.Response, error) {
 	return r.ApiService.GetApplicationSpaceExecute(r)
 }
 
@@ -391,13 +391,13 @@ func (a *ApplicationSpaceAPIService) GetApplicationSpace(ctx context.Context, pr
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet
-func (a *ApplicationSpaceAPIService) GetApplicationSpaceExecute(r ApplicationSpaceAPIGetApplicationSpaceRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet
+func (a *ApplicationSpaceAPIService) GetApplicationSpaceExecute(r ApplicationSpaceAPIGetApplicationSpaceRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceGet
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationSpaceAPIService.GetApplicationSpace")
@@ -467,7 +467,7 @@ func (a *ApplicationSpaceAPIService) GetApplicationSpaceExecute(r ApplicationSpa
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -478,7 +478,7 @@ func (a *ApplicationSpaceAPIService) GetApplicationSpaceExecute(r ApplicationSpa
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -489,7 +489,7 @@ func (a *ApplicationSpaceAPIService) GetApplicationSpaceExecute(r ApplicationSpa
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -500,7 +500,7 @@ func (a *ApplicationSpaceAPIService) GetApplicationSpaceExecute(r ApplicationSpa
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -558,7 +558,7 @@ func (r ApplicationSpaceAPIListApplicationSpacesRequest) Offset(offset int) Appl
 	return r
 }
 
-func (r ApplicationSpaceAPIListApplicationSpacesRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceList, *http.Response, error) {
+func (r ApplicationSpaceAPIListApplicationSpacesRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceList, *http.Response, error) {
 	return r.ApiService.ListApplicationSpacesExecute(r)
 }
 
@@ -581,13 +581,13 @@ func (a *ApplicationSpaceAPIService) ListApplicationSpaces(ctx context.Context, 
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceList
-func (a *ApplicationSpaceAPIService) ListApplicationSpacesExecute(r ApplicationSpaceAPIListApplicationSpacesRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceList, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceList
+func (a *ApplicationSpaceAPIService) ListApplicationSpacesExecute(r ApplicationSpaceAPIListApplicationSpacesRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceList, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceList
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationSpaceAPIService.ListApplicationSpaces")
@@ -668,7 +668,7 @@ func (a *ApplicationSpaceAPIService) ListApplicationSpacesExecute(r ApplicationS
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -679,7 +679,7 @@ func (a *ApplicationSpaceAPIService) ListApplicationSpacesExecute(r ApplicationS
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -690,7 +690,7 @@ func (a *ApplicationSpaceAPIService) ListApplicationSpacesExecute(r ApplicationS
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -719,16 +719,16 @@ type ApplicationSpaceAPIUpdateApplicationSpaceRequest struct {
 	ApiService *ApplicationSpaceAPIService
 	projectId  string
 	spaceId    string
-	request    *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceUpdate
+	request    *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationSpaceUpdate
 }
 
 // Request body
-func (r ApplicationSpaceAPIUpdateApplicationSpaceRequest) Request(request GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationSpaceUpdate) ApplicationSpaceAPIUpdateApplicationSpaceRequest {
+func (r ApplicationSpaceAPIUpdateApplicationSpaceRequest) Request(request GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationSpaceUpdate) ApplicationSpaceAPIUpdateApplicationSpaceRequest {
 	r.request = &request
 	return r
 }
 
-func (r ApplicationSpaceAPIUpdateApplicationSpaceRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate, *http.Response, error) {
+func (r ApplicationSpaceAPIUpdateApplicationSpaceRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate, *http.Response, error) {
 	return r.ApiService.UpdateApplicationSpaceExecute(r)
 }
 
@@ -753,13 +753,13 @@ func (a *ApplicationSpaceAPIService) UpdateApplicationSpace(ctx context.Context,
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate
-func (a *ApplicationSpaceAPIService) UpdateApplicationSpaceExecute(r ApplicationSpaceAPIUpdateApplicationSpaceRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate
+func (a *ApplicationSpaceAPIService) UpdateApplicationSpaceExecute(r ApplicationSpaceAPIUpdateApplicationSpaceRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPatch
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationSpaceUpdate
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationSpaceAPIService.UpdateApplicationSpace")
@@ -834,7 +834,7 @@ func (a *ApplicationSpaceAPIService) UpdateApplicationSpaceExecute(r Application
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -845,7 +845,7 @@ func (a *ApplicationSpaceAPIService) UpdateApplicationSpaceExecute(r Application
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -856,7 +856,7 @@ func (a *ApplicationSpaceAPIService) UpdateApplicationSpaceExecute(r Application
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -867,7 +867,7 @@ func (a *ApplicationSpaceAPIService) UpdateApplicationSpaceExecute(r Application
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsConflict
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsConflict
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -878,7 +878,7 @@ func (a *ApplicationSpaceAPIService) UpdateApplicationSpaceExecute(r Application
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

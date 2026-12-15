@@ -7,11 +7,13 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"path"
 	"strings"
 
 	"github.com/google/uuid"
 	"github.com/spf13/cobra"
 
+	"github.com/cloud-ru/evolution-devservices-cli/internal/config"
 	"github.com/cloud-ru/evolution-devservices-cli/internal/repoapi"
 )
 
@@ -48,9 +50,6 @@ func newRepoListCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.requireAPIKey(); err != nil {
 				return err
 			}
 
@@ -101,9 +100,6 @@ func newRepoCreateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.requireAPIKey(); err != nil {
-				return err
-			}
 
 			req := repoapi.CreateRepositoryRequest{
 				Name:            args[0],
@@ -139,9 +135,6 @@ func newRepoShowCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.requireAPIKey(); err != nil {
-				return err
-			}
 
 			id, err := resolveRepoID(cmd.Context(), ctx, args[0])
 			if err != nil {
@@ -171,9 +164,6 @@ func newRepoDeleteCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.requireAPIKey(); err != nil {
 				return err
 			}
 
@@ -227,9 +217,6 @@ the clone, as you would with any other git server.`,
 			if err != nil {
 				return err
 			}
-			if err := ctx.requireAPIKey(); err != nil {
-				return err
-			}
 
 			// Try to resolve the argument as either an id or a name.
 			id, err := resolveRepoID(cmd.Context(), ctx, args[0])
@@ -251,12 +238,12 @@ the clone, as you would with any other git server.`,
 				return fmt.Errorf("repository has no clone url")
 			}
 
-			// The smart-HTTP endpoint authenticates via HTTP Basic Auth using
-			// the API key as the password (any username works). Embed it in
-			// the URL so clone/push work standalone, without relying on a
-			// git credential helper or ~/.netrc being pre-configured in the
-			// environment (agents/CI have neither).
-			if !useSSH {
+			// Key mode: embed the static key in the URL so clone/push work
+			// without a credential helper or ~/.netrc (agents/CI have neither).
+			// Token mode: the access token expires, so git must ask eds for a
+			// fresh one via a local credential helper instead.
+			tokenMode := !useSSH && ctx.Cfg.AuthType == config.AuthTypeToken
+			if !useSSH && !tokenMode {
 				cloneURL = withBasicAuth(cloneURL, ctx.Cfg.APIKey)
 			}
 
@@ -265,7 +252,15 @@ the clone, as you would with any other git server.`,
 				dst = args[1]
 			}
 
-			gitArgs := []string{"clone", cloneURL}
+			var gitArgs []string
+			if tokenMode {
+				helper, err := gitCredentialHelper()
+				if err != nil {
+					return err
+				}
+				gitArgs = append(gitArgs, "-c", "credential.helper="+helper)
+			}
+			gitArgs = append(gitArgs, "clone", cloneURL)
 			if dst != "" {
 				gitArgs = append(gitArgs, dst)
 			}
@@ -274,7 +269,20 @@ the clone, as you would with any other git server.`,
 			c.Stdout = cmd.OutOrStdout()
 			c.Stderr = cmd.ErrOrStderr()
 			c.Stdin = os.Stdin
-			return c.Run()
+			if err := c.Run(); err != nil {
+				return err
+			}
+			if tokenMode {
+				// Persist the helper so later `git push` calls refresh too.
+				dir := dst
+				if dir == "" {
+					if u, err := url.Parse(cloneURL); err == nil {
+						dir = strings.TrimSuffix(path.Base(u.Path), ".git")
+					}
+				}
+				return configureGitCredentialHelper(cmd, dir)
+			}
+			return nil
 		},
 	}
 
@@ -294,8 +302,9 @@ func newRepoRemoteAddCmd() *cobra.Command {
 		Short: "Wire an existing local git checkout to a Repo-product remote",
 		Long: `remote-add looks up the repository via the API and runs
 "git remote add" in the current directory against its smart-HTTP (or SSH)
-URL, with the API key embedded as HTTP Basic Auth credentials - same
-authentication "eds repo clone" sets up, just for a local checkout that
+URL. In key mode the API key is embedded as HTTP Basic Auth credentials;
+in token mode a local git credential helper asks eds for a fresh token.
+Same authentication "eds repo clone" sets up, just for a local checkout that
 already exists (e.g. code was scaffolded locally, then "eds repo create"
 made the remote). If you don't have a local checkout yet, use
 "eds repo clone" instead.`,
@@ -306,9 +315,6 @@ made the remote). If you don't have a local checkout yet, use
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.requireAPIKey(); err != nil {
 				return err
 			}
 
@@ -332,7 +338,8 @@ made the remote). If you don't have a local checkout yet, use
 				return fmt.Errorf("repository has no clone url")
 			}
 
-			if !useSSH {
+			tokenMode := !useSSH && ctx.Cfg.AuthType == config.AuthTypeToken
+			if !useSSH && !tokenMode {
 				remoteURL = withBasicAuth(remoteURL, ctx.Cfg.APIKey)
 			}
 
@@ -340,7 +347,13 @@ made the remote). If you don't have a local checkout yet, use
 			c.Stdout = cmd.OutOrStdout()
 			c.Stderr = cmd.ErrOrStderr()
 			c.Stdin = os.Stdin
-			return c.Run()
+			if err := c.Run(); err != nil {
+				return err
+			}
+			if tokenMode {
+				return configureGitCredentialHelper(cmd, "")
+			}
+			return nil
 		},
 	}
 
@@ -359,6 +372,42 @@ func withBasicAuth(rawURL, apiKey string) string {
 	}
 	u.User = url.UserPassword("eds", apiKey)
 	return u.String()
+}
+
+// gitCredentialHelper returns the git credential.helper value that asks eds
+// for a fresh access token. Git executes values starting with "!" via the
+// shell, so the binary path is quoted.
+func gitCredentialHelper() (string, error) {
+	bin, err := exec.LookPath("eds")
+	if err != nil {
+		bin, err = os.Executable()
+		if err != nil {
+			return "", fmt.Errorf("locate eds executable: %w", err)
+		}
+	}
+	return fmt.Sprintf("!%s credential get", shellQuote(bin)), nil
+}
+
+func shellQuote(s string) string {
+	return "'" + strings.ReplaceAll(s, "'", "'\\''") + "'"
+}
+
+// configureGitCredentialHelper writes the helper into the repository's local
+// git config so future git operations also get a fresh token. dir is empty
+// when the current directory is already the repository.
+func configureGitCredentialHelper(cmd *cobra.Command, dir string) error {
+	helper, err := gitCredentialHelper()
+	if err != nil {
+		return err
+	}
+	args := []string{"config", "--local", "credential.helper", helper}
+	if dir != "" {
+		args = append([]string{"-C", dir}, args...)
+	}
+	c := exec.CommandContext(cmd.Context(), "git", args...)
+	c.Stdout = cmd.OutOrStdout()
+	c.Stderr = cmd.ErrOrStderr()
+	return c.Run()
 }
 
 // resolveRepoID accepts either a raw repository id (UUID) or a repository

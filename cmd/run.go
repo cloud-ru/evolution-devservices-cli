@@ -39,9 +39,6 @@ func newRunListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			req := ctx.WorkflowClient.WorkflowsAPI.ListRuns(cmd.Context(), ctx.ProjectID).
 				PipelineId(pipelineID).
@@ -81,9 +78,6 @@ func newRunShowCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			run, _, err := ctx.WorkflowClient.WorkflowsAPI.GetRun(cmd.Context(), ctx.ProjectID, args[0]).
 				Execute()
@@ -105,9 +99,6 @@ func newRunStopCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
 				return err
 			}
 

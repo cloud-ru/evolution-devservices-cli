@@ -16,7 +16,9 @@ func newWFCmd() *cobra.Command {
 	cmd.AddCommand(newPipelineCmd())
 	cmd.AddCommand(newRunCmd())
 	cmd.AddCommand(newSpaceCmd())
-	cmd.AddCommand(newDBCmd())
+	if false {
+		cmd.AddCommand(newDBCmd()) // coming soon
+	}
 	cmd.AddCommand(newVariableCmd())
 	cmd.AddCommand(newJobCmd())
 	return cmd

@@ -32,9 +32,7 @@ func newVariableListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if pipelineID == "" {
 				return fmt.Errorf("--pipeline-id is required")
 			}
@@ -70,15 +68,13 @@ func newVariableCreateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if pipelineID == "" {
 				return fmt.Errorf("--pipeline-id is required")
 			}
 
 			_, err = ctx.WorkflowClient.PipelinesAPI.CreateVariable(cmd.Context(), ctx.ProjectID, pipelineID).
-				Request(workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableCreate{
+				Request(workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestVariableCreate{
 					Name:  args[0],
 					Value: args[1],
 				}).
@@ -108,16 +104,14 @@ func newVariableUpdateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if pipelineID == "" {
 				return fmt.Errorf("--pipeline-id is required")
 			}
 
 			_, err = ctx.WorkflowClient.PipelinesAPI.UpdateVariable(cmd.Context(), ctx.ProjectID, pipelineID).
 				Name(args[0]).
-				Request(workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestVariableUpdate{
+				Request(workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestVariableUpdate{
 					Value: args[1],
 				}).
 				Execute()
@@ -146,9 +140,7 @@ func newVariableDeleteCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if pipelineID == "" {
 				return fmt.Errorf("--pipeline-id is required")
 			}

@@ -12,9 +12,19 @@ that currently drives two independent products:
 - **Workflow Studio** (wires a repository + branch to a deploy pipeline and
   publishes it) — `eds wf app|run|job *`.
 
-Both products are authenticated with the same API key (`--api-key`/`EDS_API_KEY`),
-sent as `X-API-KEY`. `--project`/`EDS_PROJECT_ID` is the only other platform-level
-(shared, unprefixed) setting.
+Both products share one credential, selected by `auth_type` in the config
+(`--auth-type` on `eds login`):
+
+- **`key` (default)** — a static API key (`--api-key`/`EDS_API_KEY`), sent as
+  `X-API-KEY`.
+- **`token`** — a browser OAuth 2.0 authorization-code + PKCE sign-in
+  (`eds login --auth-type token`), sent as `Authorization: Bearer`. The saved
+  refresh token is used to renew an expired access token automatically, and
+  the renewed token is written back to the config file.
+
+`--project`/`EDS_PROJECT_ID` is the only other platform-level (shared,
+unprefixed) setting; `EDS_IAM_URL`/`--issuer` configures the IAM issuer for
+token login/refresh (default `https://id.cloud.ru/auth/system`).
 
 The CLI is explicitly designed to be **agent-friendly**: every command outputs
 stable JSON by default, config comes from env vars, and `skills/eds/SKILL.md`
@@ -35,8 +45,9 @@ make tidy           # go mod tidy
 make clean          # remove ./bin and ./dist
 ```
 
-There are currently no `_test.go` files in the repo, so `make test` is a no-op
-until tests are added. `make all` runs `lint test build` in sequence.
+`internal/config/config_test.go` covers token expiry, issuer normalization,
+`SaveTokens`'s narrow write-back, and invalid `auth_type` rejection. `make all`
+runs `lint test build` in sequence.
 
 Building directly without make:
 
@@ -69,34 +80,47 @@ Cobra-based CLI, one command per file under `cmd/`, thin API client under
   (Repo product); `--wf-api-url` (Workflow Studio). Platform-level (shared,
   unprefixed): `--project`, `--api-key`. Plus `--yaml`, `--quiet`
   (`--json` is a backward-compatible no-op, since JSON is the default).
-the API client and printer.
-- `cmd/helpers.go` — `resolveContext(cmd)` is the entry point every subcommand
-  calls first. It loads config, layers flag overrides on top (flags > env >
-  file > defaults), and builds a `runtimeContext{Cfg, API, Printer, Quiet,
-  ProjectID, WorkflowClient}`. `requireAPIKey()` guards Repo-product commands.
-  `ensureWorkflowAuth(ctx)` guards Workflow Studio commands: it validates
-  that `APIKey` is set (the same key is used for both products). Both helpers
-  return the same friendly error when the key is missing.
-- `cmd/login.go`, `cmd/config.go`, `cmd/version.go`, `cmd/repo.go` — one
-  subcommand tree each. `repo.go` holds `eds repo list|create|show|delete|clone`
-  plus `resolveRepoID`, which lets users pass either a UUID or a repo name
-  (falls back to listing + case-insensitive name match when the arg doesn't
-  look like a UUID). `login.go` accepts `--api-key` plus optional product URLs.
+  Registers `eds credential` (hidden git credential helper) alongside the
+  visible commands.
+- `cmd/helpers.go` — `resolveContext(cmd)` is the entry point every API
+  subcommand calls first. It delegates to `resolveNoAuthContext(cmd)` (loads
+  config, layers flag overrides on top: flags > env > file > defaults, and
+  builds a `runtimeContext{Cfg, Printer, ProjectID}`), then
+  `ensureCredentials(cmd)` validates the active credential, refreshing an
+  expired bearer token and persisting it via `config.SaveTokens`, and finally
+  constructs the API clients: in key mode both products get `X-API-KEY`; in
+  token mode both get `Authorization: Bearer <token>`. Auth is therefore
+  enforced centrally — commands do not call `requireAPIKey`/
+  `ensureWorkflowAuth` themselves. `eds config` deliberately uses
+  `resolveNoAuthContext` so it works without credentials.
+- `cmd/login.go`, `cmd/config.go`, `cmd/version.go`, `cmd/repo.go`,
+  `cmd/credential.go` — one subcommand tree each. `repo.go` holds
+  `eds repo list|create|show|delete|clone` plus `resolveRepoID`, which lets
+  users pass either a UUID or a repo name (falls back to listing +
+  case-insensitive name match when the arg doesn't look like a UUID).
+  `login.go` accepts `--api-key` or `--auth-type key|token` (plus `--issuer`
+  for token mode) and optional product URLs; it clears the other auth type's
+  secrets when switching, so only one credential sits on disk. `repo clone`/
+  `remote-add` embed the API key in the remote URL in key mode; in token mode
+  they instead write a local `credential.helper` (`eds credential get`) into
+  the checkout so git fetches a fresh token per operation.
+  `credential.go` implements the git credential-helper protocol (hidden
+  command): on `get` it prints `username=oauth2` / `password=<token>`,
+  refreshing an expired token first, and refuses to hand the token to a host
+  that is not the configured `git_host`.
 - `cmd/wf.go` — the `eds wf` parent command; just groups `newAppCmd()`,
-  `newRunCmd()`, `newJobCmd()`, `newSpaceCmd()`, `newDBCmd()`,
-  `newVariableCmd()` and `newPipelineCmd()` as children. Doesn't hold any
-  logic itself.
+  `newRunCmd()`, `newJobCmd()`, `newSpaceCmd()`, `newVariableCmd()` and
+  `newPipelineCmd()` as children. Doesn't hold any logic itself. `newDBCmd()`
+  (managed DBaaS: `list|create|show|bind|reset-password|dsn|delete`) is
+  implemented in `cmd/db.go` but currently **commented out** with a "coming
+  soon" note — the commands exist in code but are not reachable from the CLI.
 - `cmd/app.go`, `cmd/run.go`, `cmd/job.go` — Workflow Studio subcommand
   trees, nested under `eds wf`. `app.go` holds `eds wf app create|list|show|
   update|delete|deploy|deployments` (an **application** wires a
   repo+branch to a deploy pipeline; a **deployment** runs that pipeline and
   publishes it). `app create --repository` reuses `resolveRepoID` from
   `repo.go` to accept either a Repo-product UUID or name. `run.go`/`job.go`
-  are the lower-level primitives behind it. `db.go` holds `eds wf db
-  list|create|show|bind|reset-password|dsn|delete`: managed DBaaS databases
-  attached to application spaces. "Bind" moves a database to a space
-  (`--space-id`), and `dsn` returns the connection string containing the
-  password, so agents must not log it. `space.go`, `variable.go` and
+  are the lower-level primitives behind it. `space.go`, `variable.go` and
   `pipeline.go` are the remaining Workflow Studio subcommand trees.
   Note (observed empirically, not documented in the spec): `application.status`
   and `application.run.status` are separate lifecycles. Creating an
@@ -114,20 +138,37 @@ the API client and printer.
   `$XDG_CONFIG_HOME/eds/config.json`) -> `EDS_*` env vars -> CLI flags
   (flags applied later, in `cmd/helpers.go`). Config file is written with
   `0600` permissions and is a single platform-level file shared by both
-  products (not split per-product), since project id is shared. Note: the
-  internal `Config` struct field names and JSON keys (`api_url`, etc.) keep
-  their pre-rename spelling — only the user-facing CLI flags/env vars/command
+  products (not split per-product), since project id is shared. Besides the
+  URLs, it holds the credential: `auth_type` (`key`/`token`), `api_key`,
+  `access_token`, `refresh_token`, `expires_at` and `issuer`. Old configs
+  without `auth_type` are treated as `key`; an unknown value is rejected at
+  load time. `TokenExpired` treats a token as expired 30 s early (skew), and
+  `SaveTokens` rewrites only the token fields, preserving everything else on
+  disk — important because env vars/flags must not be persisted just because a
+  refresh happened. `DefaultIssuer`/`NormalizeIssuer` handle the IAM URL.
+  Note: the internal `Config` struct field names and JSON keys (`api_url`, etc.)
+  keep their pre-rename spelling — only the user-facing CLI flags/env vars/command
   names follow the `eds`/`repo`/`wf` product split; this is a deliberate
   minimal-diff choice, not an oversight.
+- `internal/auth/auth.go` — OAuth 2.0 authorization-code + PKCE flow behind
+  `eds login --auth-type token`: starts a loopback callback server, opens the
+  browser, validates `state` and the ID-token `nonce`, and exchanges the code
+  at `<issuer>/openid/token`. `Refresh` implements the refresh-token grant and
+  is shared by `ensureCredentials` and the git credential helper. Client id
+  `evolution-devservices-cli`, scope `openid`, 3-minute interactive timeout.
 - `internal/output/output.go` — `Printer` outputs JSON by default or YAML
   when `--yaml` is passed. `--quiet` suppresses all printer output. All
   commands render through `Printer.Print(v)` so output stays consistent.
-  The `--json` flag is retained as a backward-compatible no-op.
+  YAML output round-trips through JSON first so keys match the JSON contract
+  (structs only carry `json` tags) and stay in field order, then clears the
+  inherited flow style so collections print as block YAML. The `--json` flag
+  is retained as a backward-compatible no-op.
 - `internal/repoapi/client.go` — generic authenticated HTTP client (`Do`),
-  sends `X-API-KEY`, decodes JSON, maps non-2xx responses to
-  `*APIError` (tries `error`, `message`, and per-field `errors` response
-  shapes; also captures a server-assigned request id from common headers
-  like `X-Request-Id` via `requestIDFromHeader` and includes it in
+  authenticates with an `Auth{Header, Value}` pair (`KeyAuth` -> `X-API-KEY`,
+  `BearerAuth` -> `Authorization: Bearer`), decodes JSON, maps non-2xx
+  responses to `*APIError` (tries `error`, `message`, and per-field `errors`
+  response shapes; also captures a server-assigned request id from common
+  headers like `X-Request-Id` via `requestIDFromHeader` and includes it in
   `APIError.Error()` when present -- the single most useful thing to grab
   when reporting a bug to the API team, since bodies are sometimes empty
   even on a 500).
@@ -162,10 +203,12 @@ the API client and printer.
 
 ## Conventions specific to this codebase
 
-- Every new subcommand should start with `ctx, err := resolveContext(cmd)`.
-  If it hits a Repo-product API, call `ctx.requireAPIKey()`. If it hits a
-  Workflow Studio API, call `ctx.ensureWorkflowAuth(cmd.Context())` — both
-  validate that `EDS_API_KEY` is set.
+- Every new API subcommand should start with `ctx, err := resolveContext(cmd)`.
+  Auth is not the command's concern: `resolveContext` validates the credential
+  (`ensureCredentials`) and builds the clients with either `X-API-KEY` or
+  `Authorization: Bearer`, refreshing an expired token if needed. Don't
+  reintroduce per-command auth checks. Use `resolveNoAuthContext` only for
+  commands that must work without credentials (like `eds config`).
 - Repo subcommands and Workflow Studio subcommands both output JSON by
   default via `ctx.Printer`. Use `--yaml` for YAML output. `--quiet`
   suppresses all printer output.
@@ -180,8 +223,8 @@ the API client and printer.
   product's settings without picking an analogous short infix.
 - Errors returned from `RunE` are printed as a single `Error: <msg>` line to
   stderr by `cmd.Execute()` (root sets `SilenceUsage`/`SilenceErrors`) — keep
-  error messages one line and actionable (see `requireAPIKey`'s message as
-  the template).
+  error messages one line and actionable (see `ensureCredentials`'s messages
+  as the template).
 - Target platforms are Linux + macOS + Windows (`DEFAULT_OSES := darwin linux windows` in
   the Makefile).
 - If you ever scaffold a `Dockerfile` for a Workflow Studio deploy test

@@ -1,11 +1,36 @@
-# eds — Evolution DevServices CLI for cloud.ru developer tools
+# eds — deploy an app to Cloud.ru in 3 steps (CLI for humans and AI agents)
 
-`eds` is a small, agent-friendly command-line client for cloud.ru
-developer tools products. It currently covers two products:
+> **RU:** `eds` — консольный клиент Cloud.ru, который позволяет быстро развернуть и опубликовать приложение: репозиторий → сборка → рабочий URL в **Container Apps**. Подходит для разработчиков и AI-агентов (Claude Code, Cursor, Codex).
+
+`eds` is a small, agent-friendly command-line client for Cloud.ru developer tools. It covers two products:
 
 - **Repo** (`eds repo`) — git repositories in the cloud.
-- **Workflow Studio** (`eds wf`) — wires a repository + branch to a deploy
-  pipeline and publishes it.
+- **Workflow Studio** (`eds wf`) — wires a repository + branch to a deploy pipeline and publishes the app to **Cloud.ru Container Apps**.
+
+## Quick start: how to deploy an app to Cloud.ru
+
+```bash
+# 1. Log in with your Cloud.ru API key and project ID
+eds login --api-key "$EDS_API_KEY" --project <project-id>
+# ...or sign in through the browser instead of a static key:
+# eds login --auth-type token --project <project-id>
+
+# 2. Create a cloud repository and push your code (with a Dockerfile)
+eds repo create my-site && eds repo clone my-site && cd my-site
+git add . && git commit -m "init" && git push origin main
+
+# 3. Create a Workflow Studio app (auto-triggers the first deploy)
+REPO_ID=$(eds repo show my-site --json | jq -r '.id')
+eds wf app create my-site --repository "$REPO_ID" --branch main
+```
+
+Your application is built and published to **Cloud.ru Container Apps** with a live URL.
+<!-- TODO: add Container Apps pricing, free tier details, and a link to official Cloud.ru docs -->
+
+## eds vs evo-cli
+
+- **`eds`** — deploy and ship an application (repository → build → live URL in Container Apps).
+- **`evo-cli`** — manage Cloud.ru Evolution infrastructure. <!-- TODO: add link to the evo-cli repository -->
 
 ## Installation
 
@@ -38,7 +63,8 @@ The CLI looks for configuration in this order (later wins):
 
 1. Built-in defaults: Repo API URL `https://devtools.api.cloud.ru/repo/api/v1`,
    git host `https://repo.cloud.ru/`, Workflow Studio API URL
-   `https://devtools.api.cloud.ru/workflow/v1`.
+   `https://devtools.api.cloud.ru/workflow/v1`, IAM issuer
+   `https://id.cloud.ru/auth/system` (token auth only).
 2. File `~/.config/eds/config.json` (overridable via `EDS_CONFIG` or
    `XDG_CONFIG_HOME`) — a single platform-level file shared by both products.
 3. Environment variables (see table below).
@@ -47,7 +73,12 @@ The CLI looks for configuration in this order (later wins):
 Env vars and flags are namespaced by product for URLs — `EDS_REPO_*`/`--repo-*`
 for Repo, `EDS_WF_*`/`--wf-*` for Workflow Studio — except for `--api-key`/
 `EDS_API_KEY` and `--project`/`EDS_PROJECT_ID`, which are shared platform-level
-settings.
+settings. `EDS_IAM_URL`/`--issuer` configure the IAM issuer used by token
+(browser OAuth) login and token refresh.
+
+The config file stores exactly one credential, selected by `auth_type`:
+either an API key (sent as `X-API-KEY`) or an OAuth access token plus its
+refresh token (sent as `Authorization: Bearer`). See [Login](#login).
 
 ## Commands
 
@@ -84,14 +115,6 @@ eds wf space show <id>                                show an application space
 eds wf space update <id> --name <name>                update an application space
 eds wf space delete <id>                              delete an application space
 
-eds wf db list [--space-id S] [--search S] [--sort ...] [--limit N] [--offset N]  list databases in a space
-eds wf db create <name> [--space-id S]               create a managed database (Default space if omitted)
-eds wf db show <id>                                  show a database
-eds wf db bind <id> --space-id <S>                   bind (move) a database to another space
-eds wf db reset-password <id>                        reset the database user password
-eds wf db dsn <id>                                   get the connection string with its password (secret)
-eds wf db delete <id>                                delete a database, its user and password
-
 eds wf variable list --pipeline-id <id>               list variables for a pipeline
 eds wf variable create <name> <value> --pipeline-id   create a variable
 eds wf variable update <name> <value> --pipeline-id     update a variable
@@ -105,11 +128,33 @@ eds wf job logs <id>                                  get logs for a job
 
 ### Login
 
+Two auth types are supported:
+
+- **`key` (default)** — a static Cloud.ru API key, sent as `X-API-KEY`.
+- **`token`** — a browser OAuth 2.0 sign-in (authorization code + PKCE); saves
+  a bearer access token and a refresh token, sent as `Authorization: Bearer`.
+  An expired access token is refreshed automatically and written back to the
+  config file, so long-lived automation keeps working without re-login.
+
 ```bash
+# API key (default; preferred for automation / agents)
 eds login --api-key "$EDS_API_KEY" --project <project-id>
-eds login --repo-api-url https://devtools.dev.api.internal.cloud.ru/repo/api/v1 \
+
+# Browser OAuth sign-in (opens the browser, saves a bearer token)
+eds login --auth-type token --project <project-id>
+eds login --auth-type token --issuer https://id.cloud.ru/auth/system
+
+# Custom endpoints (dev environment)
+eds login --repo-api-url https://devtools.api.cloud.ru/repo/api/v1 \
           --api-key "$EDS_API_KEY" --project <project-id>
 ```
+
+`eds login` persists only the credential type you used — signing in with a
+token clears the saved API key and vice versa, so the previous credential's
+secret never stays on disk. In token mode `eds repo clone` and
+`eds repo remote-add` install a local git credential helper (`eds credential`,
+hidden from help) instead of embedding a secret in the remote URL, so `git
+push` picks up a freshly refreshed token.
 
 ### For an AI agent
 
@@ -146,9 +191,10 @@ description that can be attached to an AI agent.
 
 Workflow Studio is a "developer tools" product on cloud.ru: it wires a
 repository + branch to a deploy pipeline. An **application** is that wiring;
-running the application's pipeline (a **deployment**) publishes it and
-produces a live URL. This is the CLI's main "vibe-coded a site, now ship it"
-path — `eds repo` gets your code hosted, `eds wf app` publishes it.
+running the application's pipeline (a **deployment**) publishes it to
+**Container Apps** and produces a live URL. This is the CLI's main
+"vibe-coded a site, now ship it" path — `eds repo` gets your code hosted,
+`eds wf app` publishes it.
 
 ```bash
 export EDS_API_KEY="..."
@@ -162,6 +208,7 @@ git add . && git commit -m "init" && git push origin main
 
 # 2. Wire it to a Workflow Studio application. Creating it auto-triggers the
 #    first deploy — you don't need a separate `deploy` call right after create.
+REPO_ID=$(eds repo show my-site --json | jq -r '.id')
 APP_ID=$(eds wf app create my-site --repository "$REPO_ID" --branch main --json | jq -r '.id')
 
 # 3. Poll until it's actually live. Check application.status (not just run
@@ -188,34 +235,6 @@ eds wf app show "$APP_ID" --json | jq -r '.run.stages[].jobs[] | select(.status=
 app show` — use them directly when you need to inspect or control a
 particular run (e.g. `eds wf run stop`) or stream job logs (`eds wf job logs`).
 
-## Managed databases (agent scenario)
-
-An agent can provision and wire up a managed DBaaS database without the UI:
-create it, bind it to the space its application lives in, then read the DSN
-and pass it to the application as a variable.
-
-```bash
-export EDS_API_KEY="..."
-export EDS_PROJECT_ID="..."
-
-# 1. Find the space of the service you are wiring the database to.
-SPACE_ID=$(eds wf app show "$APP_ID" --json | jq -r '.space_id')
-
-# 2. Create the database (prints its id).
-DB_ID=$(eds wf db create orders --space-id "$SPACE_ID" --json | jq -r '.id')
-
-# 3. If the database already existed, bind it to that service's space instead:
-eds wf db bind "$DB_ID" --space-id "$SPACE_ID"
-
-# 4. Read the connection string (contains the password — never log it).
-DSN=$(eds wf db dsn "$DB_ID" --json | jq -r '.dsn')
-```
-
-`eds wf db list`, `show`, `reset-password` and `delete` provide the remaining
-operations. The same endpoints are available in the public API under
-`/public-api/v1/project/{project_id}/application-db` (tag `databases`); each
-CLI command maps to one public API method.
-
 ## File upload / push
 
 This CLI does **not** implement a custom upload path. To push code, use
@@ -227,15 +246,23 @@ cd demo
 git add . && git commit -m "init" && git push origin main
 ```
 
-`git push` works out of the box because `eds repo clone` already embedded the
-API key as basic-auth credentials in `origin`'s URL (see `.git/config`) — no
-git credential helper or OS keychain is involved. Note this means the API
-key sits in plaintext in that repo's `.git/config`; treat the clone
-directory with the same care as the key itself.
+`git push` works out of the box. How authentication is wired depends on the
+auth type:
+
+- **key mode (default):** `eds repo clone` embeds the API key as basic-auth
+  credentials in `origin`'s URL (see `.git/config`) — no git credential
+  helper or OS keychain is involved. Note this means the API key sits in
+  plaintext in that repo's `.git/config`; treat the clone
+  directory with the same care as the key itself.
+- **token mode:** the access token expires, so `eds repo clone` configures a
+  local git credential helper (`eds credential get`) instead. On every
+  `fetch`/`push`, git asks `eds` for a token; if the access token has expired,
+  `eds` refreshes it first. No secret is stored in `.git/config`.
 
 If the code already exists locally (no `eds repo clone` involved) and you
 just created the remote repository, use `eds repo remote-add` instead of a
-plain `git remote add` to get the same embedded authentication:
+plain `git remote add` to get the same authentication setup (embedded API key
+in key mode, credential helper in token mode):
 
 ```bash
 eds repo create demo
@@ -286,9 +313,10 @@ make goreleaser-release
 | ----------------- | ------------------------------------------------------------ |
 | `EDS_PROJECT_ID`  | Default project ID (shared across products)                  |
 | `EDS_REPO_API_URL`  | Repo product API base URL (overrides config)                |
-| `EDS_API_KEY`       | API key used for both products (X-API-KEY)                   |
+| `EDS_API_KEY`       | API key used for both products (key auth, `X-API-KEY`)       |
 | `EDS_REPO_GIT_HOST` | Repo product git smart-HTTP host                             |
 | `EDS_WF_API_URL`  | Workflow Studio product API base URL (overrides config)      |
+| `EDS_IAM_URL`     | IAM issuer for token auth login/refresh (overrides config)   |
 | `EDS_CONFIG`      | Path to config file (overrides default)                      |
 | `XDG_CONFIG_HOME` | Respected when locating the config file                      |
 | `AWS_ENDPOINT_URL` | S3-compatible endpoint for `make upload` (optional mirror)  |

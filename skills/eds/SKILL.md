@@ -1,6 +1,6 @@
 ---
 name: evolution-devservices-cli
-description: Manage cloud.ru developer tools products via the `eds` CLI — git repositories (Repo product, "eds repo"), deploy/publish pipelines and managed databases (Workflow Studio product, "eds wf"). Use when the user asks to list, create, inspect, delete or clone repositories, to push/pull code, to create/deploy/monitor a Workflow Studio application, or to create/bind/inspect a managed database and obtain its connection string.
+description: Manage cloud.ru developer tools products via the `eds` CLI — git repositories (Repo product, "eds repo") and deploy/publish pipelines (Workflow Studio product, "eds wf"). Use when the user asks to list, create, inspect, delete or clone repositories, to push/pull code, or to create/deploy/monitor a Workflow Studio application.
 ---
 
 # Evolution DevServices CLI (eds) — Agent Skill
@@ -11,15 +11,22 @@ cloud.ru "developer tools" products:
 - **Repo** (`eds repo`) — git repositories.
 - **Workflow Studio** (`eds wf`) — deploy pipelines / publishing.
 
-Both products are authenticated with the same API key (`EDS_API_KEY`).
+Both products share one credential, selected by the saved `auth_type`
+(`--auth-type` on `eds login`):
+
+- **`key` (default)** — a static API key (`EDS_API_KEY`), sent as `X-API-KEY`.
+- **`token`** — a browser OAuth sign-in saved on the machine, sent as
+  `Authorization: Bearer` and refreshed automatically. Agents cannot perform
+  the interactive browser step; use it only when a human already ran
+  `eds login --auth-type token` (or set up the config file) in this
+  environment.
 
 It produces stable JSON output, accepts configuration through environment
 variables, and is safe to invoke from automation.
 
 This skill teaches an AI agent how to drive the CLI for the common
-tasks: repository discovery/creation/inspection/deletion/cloning, Workflow
-Studio application creation/deployment/monitoring, and managed database
-provisioning/binding/connection-string retrieval.
+tasks: repository discovery/creation/inspection/deletion/cloning and Workflow
+Studio application creation/deployment/monitoring.
 
 ## When to use this skill
 
@@ -40,17 +47,11 @@ user wants to:
   live URL once it succeeds),
 - inspect or control a specific pipeline run or job (stop, retry, read logs).
 
-Reach for `eds wf db *` whenever the user wants to:
-
-- **create a managed DBaaS database** for a service,
-- **bind (move) a database to the application space** that service lives in,
-- read the database's **connection string (DSN)** and hand it to the service,
-- list, inspect, reset the password of, or delete a managed database.
-
 Use `eds config` to inspect the active configuration / project id.
 
-Do **not** use `eds` for non-git, non-deploy, non-database operations (model
-cards, datasets, merge requests). Those are out of scope for this CLI.
+Do **not** use `eds` for non-git, non-deploy operations (model cards,
+datasets, merge requests, managed databases). Those are out of scope for this
+CLI.
 
 ## Tool contract
 
@@ -84,13 +85,6 @@ Errors go to stderr and the process exits non-zero.
 | `eds wf space show <id>`                                                                                                         | Show an application space                                                                                                                                   |
 | `eds wf space update <id> --name <name>`                                                                                         | Update an application space                                                                                                                                 |
 | `eds wf space delete <id>`                                                                                                       | Delete an application space                                                                                                                                 |
-| `eds wf db list [--space-id S] [--search S] [--sort created_at_asc\|created_at_desc] [--limit N] [--offset N]`                   | List databases in an application space                                                                                                                      |
-| `eds wf db create <name> [--space-id S]`                                                                                         | Create a managed database (Default space if omitted); prints its id                                                                                         |
-| `eds wf db show <id>`                                                                                                            | Show a database                                                                                                                                             |
-| `eds wf db bind <id> --space-id <S>`                                                                                             | Bind (move) a database to another application space                                                                                                        |
-| `eds wf db reset-password <id>`                                                                                                  | Reset the database user password                                                                                                                           |
-| `eds wf db dsn <id>`                                                                                                             | Get the connection string with its password (secret — do not log)                                                                                           |
-| `eds wf db delete <id>`                                                                                                          | Delete a database, its user and password (irreversible)                                                                                                    |
 | `eds wf variable list --pipeline-id <id>`                                                                                        | List variables for a pipeline                                                                                                                               |
 | `eds wf variable create <name> <value> --pipeline-id <id>`                                                                          | Create a pipeline variable                                                                                                                                  |
 | `eds wf variable update <name> <value> --pipeline-id <id>`                                                                          | Update a pipeline variable                                                                                                                                  |
@@ -98,7 +92,8 @@ Errors go to stderr and the process exits non-zero.
 | `eds wf job list --run-id <id> [--limit N] [--offset N]`                                                                        | List jobs for a run                                                                                                                                         |
 | `eds wf job show <id>` / `eds wf job stop <id>`                                                                               | Inspect/control a job                                                                                                                                       |
 | `eds wf job logs <id>`                                                                                                        | Stream job logs                                                                                                                                             |
-| `eds login --api-key <KEY> --project <ID> [--repo-api-url URL]`                                                                         | Persist credentials (one-time setup)                                                                                                                      |
+| `eds login --api-key <KEY> --project <ID> [--repo-api-url URL]`                                                                         | Persist credentials (one-time setup; default `--auth-type key`)                                                                                             |
+| `eds login --auth-type token --project <ID> [--issuer URL]`                                                                             | Interactive browser OAuth sign-in (run by a human, not by an agent)                                                                                        |
 
 The `<id-or-name>` argument on `eds repo *` and `--repository` on
 `eds wf app create` are resolved automatically: UUIDs are used as-is, names
@@ -108,21 +103,32 @@ and must be passed as-is.
 
 ## Configuration
 
-`eds repo *` and `eds wf *` share the same API key (`EDS_API_KEY`).
+`eds repo *` and `eds wf *` share the same credential. Two auth types are
+supported and saved as `auth_type` in the config:
+
+- **`key` (default)** — static API key (`--api-key`/`EDS_API_KEY`), sent as
+  `X-API-KEY`.
+- **`token`** — an OAuth bearer token (sent as `Authorization: Bearer`) that
+  `eds login --auth-type token` obtains through a browser sign-in. Expired
+  tokens are refreshed automatically from the saved refresh token. Interactive,
+  so an agent should only use it if the token was already saved.
+
 Flags/env vars are namespaced by product for URLs: `--repo-*`/`EDS_REPO_*`
 for Repo, `--wf-*`/`EDS_WF_*` for Workflow Studio; `--api-key`/`EDS_API_KEY`
 and `--project`/`EDS_PROJECT_ID` are shared platform-level settings.
+`--issuer`/`EDS_IAM_URL` sets the IAM issuer used by token login/refresh.
 
 Precedence (lowest → highest):
 
 1. Built-in defaults: `api_url=https://devtools.api.cloud.ru/repo/api/v1`,
    `git_host=https://repo.cloud.ru/`,
-   `workflow_api_url=https://devtools.api.cloud.ru/workflow/v1`.
+   `workflow_api_url=https://devtools.api.cloud.ru/workflow/v1`,
+   `issuer=https://id.cloud.ru/auth/system`.
 2. File at `~/.config/eds/config.json` (override with `EDS_CONFIG`).
 3. Environment: `EDS_PROJECT_ID`, `EDS_REPO_API_URL`,
-   `EDS_API_KEY`, `EDS_REPO_GIT_HOST`, `EDS_WF_API_URL`.
+   `EDS_API_KEY`, `EDS_REPO_GIT_HOST`, `EDS_WF_API_URL`, `EDS_IAM_URL`.
 4. Flags: `--project`, `--repo-api-url`, `--api-key`,
-   `--repo-git-host`, `--wf-api-url`.
+   `--repo-git-host`, `--wf-api-url`, `--issuer` (login only).
 
 Dev environment: `EDS_REPO_API_URL=https://devtools.dev.api.internal.cloud.ru/repo/api/v1`.
 
@@ -131,7 +137,9 @@ Dev environment: `EDS_REPO_API_URL=https://devtools.dev.api.internal.cloud.ru/re
 Before invoking any `eds repo *` or `eds wf *` command, the agent must
 ensure:
 
-- `EDS_API_KEY` is set (or the key was saved via `eds login --api-key`).
+- A credential is available: `EDS_API_KEY` is set (or the key was saved via
+  `eds login --api-key`), or `auth_type=token` with saved tokens already
+  present in the config.
 - `EDS_PROJECT_ID` is set.
 
 The skill's runtime should arrange for these before the first call.
@@ -200,20 +208,23 @@ cd ./work/my-new-repo
 git status
 ```
 
-`eds repo clone` (HTTPS mode, the default) embeds `EDS_API_KEY` as HTTP
-Basic Auth credentials directly in the clone URL it hands to `git clone`.
-It does **not** need or use a git credential helper, an OS keychain, or
-`~/.netrc` — none of which exist in a typical agent sandbox. If a plain
-`git clone <url>` (bypassing this CLI) ever fails with something like
-`could not read Username ... terminal prompts disabled` or a keychain/
-credential-helper error, that's this exact gap — use `eds repo clone`
-instead of shelling out to `git clone` directly.
+`eds repo clone` (HTTPS mode, the default) authenticates clone/fetch/push for
+you. In the default key mode it embeds `EDS_API_KEY` as HTTP Basic Auth
+credentials directly in the clone URL it hands to `git clone`; in token mode
+it configures a local git credential helper (`eds credential get`) so git
+asks `eds` for a fresh bearer token on each operation. It does **not** need an
+OS keychain or `~/.netrc` — neither of which exist in a typical agent sandbox.
+If a plain `git clone <url>` (bypassing this CLI) ever fails with something
+like `could not read Username ... terminal prompts disabled` or a keychain/
+credential-helper error, that's this exact gap — use `eds repo clone` instead
+of shelling out to `git clone` directly.
 
 ### Push code (after clone)
 
 The CLI does not implement a custom upload path — use git directly. Because
-`eds repo clone` already wrote the API key into `origin`'s URL, `git push`
-authenticates the same way, no extra setup needed:
+`eds repo clone` already wired authentication into the checkout (API key in
+`origin`'s URL in key mode, a git credential helper in token mode),
+`git push` authenticates the same way, no extra setup needed:
 
 ```bash
 cd ./work/my-new-repo
@@ -224,8 +235,8 @@ git add . && git commit -m "init" && git push origin main
 
 If the code was scaffolded locally first and the repository was created
 after the fact, use `eds repo remote-add` instead of a plain
-`git remote add` — it embeds the same authenticated URL `eds repo clone`
-would have:
+`git remote add` — it sets up the same authentication `eds repo clone`
+would have (embedded key in key mode, credential helper in token mode):
 
 ```bash
 eds repo create my-new-repo
@@ -244,10 +255,13 @@ echo "my-old-repo" | eds repo delete my-old-repo --force --json
 
 ```bash
 eds config
-# { "project_id": "...",
-#   "repo_api_url": "...", "api_key": "abcd…wxyz", "repo_git_host": "...",
-#   "wf_api_url": "..." }
+# { "project_id": "...", "repo_api_url": "...",
+#   "auth_type": "key", "api_key": "abcd…wxyz",
+#   "access_token": "", "expires_at": "0001-01-01T00:00:00Z", "issuer": "...",
+#   "repo_git_host": "...", "wf_api_url": "..." }
 ```
+
+Secrets (`api_key`, `access_token`) are masked in the output.
 
 ### Publish a repository as a live service (main Workflow Studio scenario)
 
@@ -283,34 +297,6 @@ echo "url: $URL"
 
 To redeploy later (e.g. after a new push), skip straight to `eds wf app
 deploy "$APP_ID"` — the application already exists.
-
-### Create a managed database and wire it to a service
-
-Use the public API behind `eds wf db` instead of the UI. A database belongs
-to an application space, so "bind to a service" means moving it into the
-space where that service's application lives.
-
-```bash
-export EDS_API_KEY=...
-export EDS_PROJECT_ID=...
-
-# 1. Find the service's space (from its application).
-SPACE_ID=$(eds wf app show "$APP_ID" --json | jq -r '.space_id')
-
-# 2. Create the database and remember its id.
-DB_ID=$(eds wf db create orders --space-id "$SPACE_ID" --json | jq -r '.id')
-
-# 3. If the database already exists, bind it to that space instead.
-eds wf db bind "$DB_ID" --space-id "$SPACE_ID"
-
-# 4. Get the connection string. It contains the password: keep it out of
-#    logs and pass it to the service through a secret/variable.
-DSN=$(eds wf db dsn "$DB_ID" --json | jq -r '.dsn')
-```
-
-`eds wf db list`, `show`, `reset-password`, and `delete` cover the remaining
-operations. Do not retry `reset-password`/`delete` blindly: mutations are
-serialized per database and a concurrent operation returns 409 Conflict.
 
 ### Dockerfile requirements for Workflow Studio (Container Apps)
 
@@ -355,9 +341,10 @@ status on failure. Suggested agent policy:
 
 - **2xx**: parse stdout as JSON (or YAML when `--yaml`).
 - **non-zero**: read stderr, retry only on transient errors (timeouts, 5xx). Do **not**
-  retry on 4xx — they indicate an agent bug (wrong id, missing key, etc.).
+  retry on 4xx — they indicate an agent bug (wrong id, missing credential, etc.).
+  A missing/expired credential is not transient: report it to the user instead.
 
-Sample failure:
+Sample failure (key mode):
 
 ```
 $ eds repo list
@@ -365,11 +352,15 @@ Error: API key is not set. Run `eds login --api-key <KEY>` or set EDS_API_KEY
 exit=1
 ```
 
+In token mode the equivalent message is "bearer token is not set. Run
+`eds login --auth-type token` to sign in"; it requires the interactive browser
+step, which an agent cannot complete itself.
+
 ## Limits and non-features
 
 - Only `type=git` repositories are created (model/dataset are out of scope).
-- `eds wf db dsn` returns the database password. Never echo it into logs or
-  tool output that is shown to other users; pass it straight to the service.
+- `eds wf db *` (managed databases) is not exposed in this build yet —
+  `eds wf db` is disabled and returns "unknown command".
 - `--ssh` requires the host's SSH public key to be registered separately
   (not handled by this CLI).
 - No custom upload mechanism: use `git push` after `eds repo clone`.
@@ -391,7 +382,7 @@ exit=1
 ## Quick reference
 
 ```text
-# 1. bootstrap
+# 1. bootstrap (key auth; token auth: `eds login --auth-type token`)
 export EDS_API_KEY=...
 export EDS_PROJECT_ID=...
 # (optional) install via curl | bash — see "Installation"
