@@ -8,8 +8,8 @@ import (
 )
 
 type (
-	dbCreateRequest = workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbCreate
-	dbBindRequest   = workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbUpdate
+	dbCreateRequest = workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationdbCreate
+	dbBindRequest   = workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationdbUpdate
 )
 
 // newDBCmd creates the parent `eds wf db` command. A database belongs to an
@@ -47,9 +47,6 @@ func newDBListCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
 				return err
 			}
 
@@ -100,9 +97,6 @@ func newDBCreateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			req := dbCreateRequest{Name: args[0]}
 			if spaceID != "" {
@@ -135,9 +129,6 @@ func newDBShowCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			resp, _, err := ctx.WorkflowClient.DatabasesAPI.GetApplicationDatabase(cmd.Context(), ctx.ProjectID, args[0]).
 				Execute()
@@ -165,9 +156,7 @@ func newDBBindCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if spaceID == "" {
 				return fmt.Errorf("--space-id is required")
 			}
@@ -198,9 +187,6 @@ func newDBResetPasswordCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			_, err = ctx.WorkflowClient.DatabasesAPI.ResetApplicationDatabasePassword(cmd.Context(), ctx.ProjectID, args[0]).
 				Execute()
@@ -226,9 +212,6 @@ func newDBDSNCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			resp, _, err := ctx.WorkflowClient.DatabasesAPI.GetApplicationDatabaseDSN(cmd.Context(), ctx.ProjectID, args[0]).
 				Execute()
@@ -252,9 +235,6 @@ func newDBDeleteCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
 				return err
 			}
 

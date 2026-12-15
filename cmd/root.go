@@ -46,6 +46,7 @@ It is designed to be safely driven by automation and AI agents via the
 		"suppress non-essential output")
 
 	root.AddCommand(newLoginCmd())
+	root.AddCommand(newCredentialCmd())
 	root.AddCommand(newConfigCmd())
 	root.AddCommand(newRepoCmd())
 	root.AddCommand(newWFCmd())

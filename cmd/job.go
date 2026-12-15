@@ -42,9 +42,7 @@ func newJobListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if runID == "" {
 				return fmt.Errorf("--run-id is required")
 			}
@@ -79,9 +77,6 @@ func newJobShowCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			job, _, err := ctx.WorkflowClient.WorkflowsAPI.GetJob(cmd.Context(), ctx.ProjectID, args[0]).
 				Execute()
@@ -103,9 +98,6 @@ func newJobStopCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
 				return err
 			}
 
@@ -135,13 +127,10 @@ func newJobLogsCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			resp, _, err := ctx.WorkflowClient.WorkflowsAPI.
 				GetJobLogs(cmd.Context(), ctx.ProjectID, args[0]).
-				Request(workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestJobLogList{
+				Request(workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestJobLogList{
 					BeforeTime: &beforeTime,
 					Limit:      &limit,
 				}).Execute()

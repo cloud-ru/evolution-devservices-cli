@@ -54,9 +54,6 @@ accepts either its id or its name) or an external git URL (--repository-url).`,
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			if repository == "" && repositoryURL == "" {
 				return fmt.Errorf("either --repository or --repository-url is required")
@@ -64,18 +61,13 @@ accepts either its id or its name) or an external git URL (--repository-url).`,
 
 			var repositoryID string
 			if repository != "" {
-				if !looksLikeUUID(repository) {
-					if err := ctx.requireAPIKey(); err != nil {
-						return err
-					}
-				}
 				repositoryID, err = resolveRepoID(cmd.Context(), ctx, repository)
 				if err != nil {
 					return err
 				}
 			}
 
-			req := workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationCreate{
+			req := workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationCreate{
 				Branch: branch,
 				Name:   &args[0],
 			}
@@ -129,9 +121,6 @@ func newAppListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			resp, _, err := ctx.WorkflowClient.ServicesAPI.ListApplications(cmd.Context(), ctx.ProjectID).
 				Sort(sort).
@@ -166,9 +155,6 @@ func newAppShowCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			app, _, err := ctx.WorkflowClient.ServicesAPI.ProjectProjectIdApplicationApplicationIdGet(cmd.Context(), ctx.ProjectID, args[0]).
 				Execute()
@@ -201,14 +187,12 @@ func newAppUpdateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
+
 			if branch == "" {
 				return fmt.Errorf("--branch is required")
 			}
 
-			req := workflowclient.GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationUpdate{
+			req := workflowclient.GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationUpdate{
 				Branch: branch,
 			}
 			if name != "" {
@@ -251,9 +235,6 @@ func newAppDeleteCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			if !force {
 				fmt.Fprintf(cmd.ErrOrStderr(),
@@ -293,9 +274,6 @@ follow progress, and check the "url" field once it succeeds.`,
 			if err != nil {
 				return err
 			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
-				return err
-			}
 
 			dep, _, err := ctx.WorkflowClient.ServicesAPI.ProjectProjectIdApplicationApplicationIdDeploymentPost(cmd.Context(), ctx.ProjectID, args[0]).
 				Request(map[string]any{}).
@@ -327,9 +305,6 @@ func newAppDeploymentsCmd() *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx, err := resolveContext(cmd)
 			if err != nil {
-				return err
-			}
-			if err := ctx.ensureWorkflowAuth(cmd.Context()); err != nil {
 				return err
 			}
 

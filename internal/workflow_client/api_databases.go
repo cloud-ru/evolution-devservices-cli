@@ -27,16 +27,16 @@ type DatabasesAPIBindApplicationDatabaseRequest struct {
 	ApiService *DatabasesAPIService
 	projectId  string
 	dbId       string
-	request    *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbUpdate
+	request    *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationdbUpdate
 }
 
 // Request body with the target space_id
-func (r DatabasesAPIBindApplicationDatabaseRequest) Request(request GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbUpdate) DatabasesAPIBindApplicationDatabaseRequest {
+func (r DatabasesAPIBindApplicationDatabaseRequest) Request(request GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationdbUpdate) DatabasesAPIBindApplicationDatabaseRequest {
 	r.request = &request
 	return r
 }
 
-func (r DatabasesAPIBindApplicationDatabaseRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate, *http.Response, error) {
+func (r DatabasesAPIBindApplicationDatabaseRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate, *http.Response, error) {
 	return r.ApiService.BindApplicationDatabaseExecute(r)
 }
 
@@ -61,13 +61,13 @@ func (a *DatabasesAPIService) BindApplicationDatabase(ctx context.Context, proje
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate
-func (a *DatabasesAPIService) BindApplicationDatabaseExecute(r DatabasesAPIBindApplicationDatabaseRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate
+func (a *DatabasesAPIService) BindApplicationDatabaseExecute(r DatabasesAPIBindApplicationDatabaseRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPatch
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbUpdate
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DatabasesAPIService.BindApplicationDatabase")
@@ -142,7 +142,7 @@ func (a *DatabasesAPIService) BindApplicationDatabaseExecute(r DatabasesAPIBindA
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -153,7 +153,7 @@ func (a *DatabasesAPIService) BindApplicationDatabaseExecute(r DatabasesAPIBindA
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -164,7 +164,7 @@ func (a *DatabasesAPIService) BindApplicationDatabaseExecute(r DatabasesAPIBindA
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -175,7 +175,7 @@ func (a *DatabasesAPIService) BindApplicationDatabaseExecute(r DatabasesAPIBindA
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -203,16 +203,16 @@ type DatabasesAPICreateApplicationDatabaseRequest struct {
 	ctx        context.Context
 	ApiService *DatabasesAPIService
 	projectId  string
-	request    *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbCreate
+	request    *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationdbCreate
 }
 
 // Request body
-func (r DatabasesAPICreateApplicationDatabaseRequest) Request(request GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationRequestApplicationdbCreate) DatabasesAPICreateApplicationDatabaseRequest {
+func (r DatabasesAPICreateApplicationDatabaseRequest) Request(request GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationRequestApplicationdbCreate) DatabasesAPICreateApplicationDatabaseRequest {
 	r.request = &request
 	return r
 }
 
-func (r DatabasesAPICreateApplicationDatabaseRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbCreate, *http.Response, error) {
+func (r DatabasesAPICreateApplicationDatabaseRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbCreate, *http.Response, error) {
 	return r.ApiService.CreateApplicationDatabaseExecute(r)
 }
 
@@ -235,13 +235,13 @@ func (a *DatabasesAPIService) CreateApplicationDatabase(ctx context.Context, pro
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbCreate
-func (a *DatabasesAPIService) CreateApplicationDatabaseExecute(r DatabasesAPICreateApplicationDatabaseRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbCreate, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbCreate
+func (a *DatabasesAPIService) CreateApplicationDatabaseExecute(r DatabasesAPICreateApplicationDatabaseRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbCreate, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbCreate
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbCreate
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DatabasesAPIService.CreateApplicationDatabase")
@@ -315,7 +315,7 @@ func (a *DatabasesAPIService) CreateApplicationDatabaseExecute(r DatabasesAPICre
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -326,7 +326,7 @@ func (a *DatabasesAPIService) CreateApplicationDatabaseExecute(r DatabasesAPICre
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -337,7 +337,7 @@ func (a *DatabasesAPIService) CreateApplicationDatabaseExecute(r DatabasesAPICre
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -348,7 +348,7 @@ func (a *DatabasesAPIService) CreateApplicationDatabaseExecute(r DatabasesAPICre
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsConflict
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsConflict
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -359,7 +359,7 @@ func (a *DatabasesAPIService) CreateApplicationDatabaseExecute(r DatabasesAPICre
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -488,7 +488,7 @@ func (a *DatabasesAPIService) DeleteApplicationDatabaseExecute(r DatabasesAPIDel
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -499,7 +499,7 @@ func (a *DatabasesAPIService) DeleteApplicationDatabaseExecute(r DatabasesAPIDel
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -510,7 +510,7 @@ func (a *DatabasesAPIService) DeleteApplicationDatabaseExecute(r DatabasesAPIDel
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -521,7 +521,7 @@ func (a *DatabasesAPIService) DeleteApplicationDatabaseExecute(r DatabasesAPIDel
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsConflict
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsConflict
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -532,7 +532,7 @@ func (a *DatabasesAPIService) DeleteApplicationDatabaseExecute(r DatabasesAPIDel
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -554,7 +554,7 @@ type DatabasesAPIGetApplicationDatabaseRequest struct {
 	dbId       string
 }
 
-func (r DatabasesAPIGetApplicationDatabaseRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGet, *http.Response, error) {
+func (r DatabasesAPIGetApplicationDatabaseRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbGet, *http.Response, error) {
 	return r.ApiService.GetApplicationDatabaseExecute(r)
 }
 
@@ -579,13 +579,13 @@ func (a *DatabasesAPIService) GetApplicationDatabase(ctx context.Context, projec
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGet
-func (a *DatabasesAPIService) GetApplicationDatabaseExecute(r DatabasesAPIGetApplicationDatabaseRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGet, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbGet
+func (a *DatabasesAPIService) GetApplicationDatabaseExecute(r DatabasesAPIGetApplicationDatabaseRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbGet, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGet
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbGet
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DatabasesAPIService.GetApplicationDatabase")
@@ -655,7 +655,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseExecute(r DatabasesAPIGetApp
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -666,7 +666,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseExecute(r DatabasesAPIGetApp
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -677,7 +677,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseExecute(r DatabasesAPIGetApp
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -688,7 +688,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseExecute(r DatabasesAPIGetApp
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -719,7 +719,7 @@ type DatabasesAPIGetApplicationDatabaseDSNRequest struct {
 	dbId       string
 }
 
-func (r DatabasesAPIGetApplicationDatabaseDSNRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN, *http.Response, error) {
+func (r DatabasesAPIGetApplicationDatabaseDSNRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN, *http.Response, error) {
 	return r.ApiService.GetApplicationDatabaseDSNExecute(r)
 }
 
@@ -744,13 +744,13 @@ func (a *DatabasesAPIService) GetApplicationDatabaseDSN(ctx context.Context, pro
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN
-func (a *DatabasesAPIService) GetApplicationDatabaseDSNExecute(r DatabasesAPIGetApplicationDatabaseDSNRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN
+func (a *DatabasesAPIService) GetApplicationDatabaseDSNExecute(r DatabasesAPIGetApplicationDatabaseDSNRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbGetDSN
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DatabasesAPIService.GetApplicationDatabaseDSN")
@@ -820,7 +820,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseDSNExecute(r DatabasesAPIGet
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -831,7 +831,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseDSNExecute(r DatabasesAPIGet
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -842,7 +842,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseDSNExecute(r DatabasesAPIGet
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -853,7 +853,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseDSNExecute(r DatabasesAPIGet
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsConflict
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsConflict
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -864,7 +864,7 @@ func (a *DatabasesAPIService) GetApplicationDatabaseDSNExecute(r DatabasesAPIGet
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -929,7 +929,7 @@ func (r DatabasesAPIListApplicationDatabasesRequest) Offset(offset int) Database
 	return r
 }
 
-func (r DatabasesAPIListApplicationDatabasesRequest) Execute() (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbList, *http.Response, error) {
+func (r DatabasesAPIListApplicationDatabasesRequest) Execute() (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbList, *http.Response, error) {
 	return r.ApiService.ListApplicationDatabasesExecute(r)
 }
 
@@ -952,13 +952,13 @@ func (a *DatabasesAPIService) ListApplicationDatabases(ctx context.Context, proj
 
 // Execute executes the request
 //
-//	@return GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbList
-func (a *DatabasesAPIService) ListApplicationDatabasesExecute(r DatabasesAPIListApplicationDatabasesRequest) (*GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbList, *http.Response, error) {
+//	@return GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbList
+func (a *DatabasesAPIService) ListApplicationDatabasesExecute(r DatabasesAPIListApplicationDatabasesRequest) (*GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbList, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *GitSbercloudTechDsworksServicesPipelineSrcInternalApplicationResponseApplicationdbList
+		localVarReturnValue *GitSbercloudTechDevtoolsServicesPipelineSrcInternalApplicationResponseApplicationdbList
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DatabasesAPIService.ListApplicationDatabases")
@@ -1042,7 +1042,7 @@ func (a *DatabasesAPIService) ListApplicationDatabasesExecute(r DatabasesAPIList
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1053,7 +1053,7 @@ func (a *DatabasesAPIService) ListApplicationDatabasesExecute(r DatabasesAPIList
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1064,7 +1064,7 @@ func (a *DatabasesAPIService) ListApplicationDatabasesExecute(r DatabasesAPIList
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1193,7 +1193,7 @@ func (a *DatabasesAPIService) ResetApplicationDatabasePasswordExecute(r Database
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsBadRequest
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsBadRequest
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1204,7 +1204,7 @@ func (a *DatabasesAPIService) ResetApplicationDatabasePasswordExecute(r Database
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsUnauthorized
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsUnauthorized
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1215,7 +1215,7 @@ func (a *DatabasesAPIService) ResetApplicationDatabasePasswordExecute(r Database
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsNotFound
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsNotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1226,7 +1226,7 @@ func (a *DatabasesAPIService) ResetApplicationDatabasePasswordExecute(r Database
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsConflict
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsConflict
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1237,7 +1237,7 @@ func (a *DatabasesAPIService) ResetApplicationDatabasePasswordExecute(r Database
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
-			var v GitSbercloudTechDsworksServicesPipelineSrcInternalErrorsInternal
+			var v GitSbercloudTechDevtoolsServicesPipelineSrcInternalErrorsInternal
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

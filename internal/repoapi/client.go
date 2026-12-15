@@ -13,19 +13,37 @@ import (
 	"time"
 )
 
-// Client talks to the Repo API and authenticates with X-API-KEY.
+// Auth is the header used to authenticate Repo API requests.
+type Auth struct {
+	Header string
+	Value  string
+}
+
+// KeyAuth authenticates with a static API key via X-API-KEY.
+func KeyAuth(key string) Auth {
+	return Auth{Header: "X-API-KEY", Value: key}
+}
+
+// BearerAuth authenticates with an OAuth access token via
+// Authorization: Bearer.
+func BearerAuth(token string) Auth {
+	return Auth{Header: "Authorization", Value: "Bearer " + token}
+}
+
+// Client talks to the Repo API and authenticates with the configured Auth
+// header (X-API-KEY for key auth, Authorization for token auth).
 type Client struct {
 	baseURL   string
-	apiKey    string
+	auth      Auth
 	projectID string
 	http      *http.Client
 }
 
 // New returns a configured API client.
-func New(baseURL, apiKey, projectID string) *Client {
+func New(baseURL, projectID string, auth Auth) *Client {
 	return &Client{
 		baseURL:   strings.TrimRight(baseURL, "/"),
-		apiKey:    apiKey,
+		auth:      auth,
 		projectID: projectID,
 		http: &http.Client{
 			Timeout: 30 * time.Second,
@@ -82,7 +100,9 @@ func (c *Client) Do(ctx context.Context, method, path string, query url.Values, 
 	if err != nil {
 		return fmt.Errorf("build request: %w", err)
 	}
-	req.Header.Set("X-API-KEY", c.apiKey)
+	if c.auth.Header != "" {
+		req.Header.Set(c.auth.Header, c.auth.Value)
+	}
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}

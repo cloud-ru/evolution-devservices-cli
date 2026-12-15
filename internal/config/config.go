@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 // Config represents the CLI configuration persisted on disk.
@@ -21,6 +22,37 @@ type Config struct {
 	GitHost string `json:"git_host"`
 	// WorkflowAPIURL is the base URL of the Workflow Studio user API.
 	WorkflowAPIURL string `json:"workflow_api_url"`
+	// AuthType selects how requests authenticate: AuthTypeKey (static API
+	// key via X-API-KEY, the default) or AuthTypeToken (OAuth bearer token
+	// via Authorization). Old configs without the field are treated as key.
+	AuthType string `json:"auth_type"`
+	// AccessToken is the OAuth bearer access token (AuthTypeToken only).
+	AccessToken string `json:"access_token"`
+	// RefreshToken is used to obtain a new AccessToken without a full
+	// browser login (AuthTypeToken only).
+	RefreshToken string `json:"refresh_token"`
+	// ExpiresAt is when AccessToken stops being valid.
+	ExpiresAt time.Time `json:"expires_at"`
+	// Issuer is the IAM base URL used to refresh tokens (AuthTypeToken only).
+	Issuer string `json:"issuer"`
+}
+
+const (
+	// AuthTypeKey authenticates with a static API key (X-API-KEY).
+	AuthTypeKey = "key"
+	// AuthTypeToken authenticates with an OAuth bearer access token
+	// (Authorization: Bearer).
+	AuthTypeToken = "token"
+)
+
+// tokenExpirySkew makes a token count as expired slightly before its real
+// expiry, so a token cannot lapse while a request is in flight.
+const tokenExpirySkew = 30 * time.Second
+
+// TokenExpired reports whether the bearer access token is missing, has no
+// expiry, or will expire within tokenExpirySkew of now.
+func (c *Config) TokenExpired(now time.Time) bool {
+	return !now.Add(tokenExpirySkew).Before(c.ExpiresAt)
 }
 
 // DefaultAPIURL is the production Repo API URL.
@@ -31,6 +63,15 @@ const DefaultGitHost = "https://repo.cloud.ru/"
 
 // DefaultWorkflowAPIURL is the Workflow Studio user API base URL.
 const DefaultWorkflowAPIURL = "https://devtools.api.cloud.ru/workflow/v1"
+
+// DefaultIssuer is the IAM issuer used when none is configured.
+const DefaultIssuer = "https://id.cloud.ru/auth/system"
+
+// NormalizeIssuer trims whitespace and trailing slashes from an issuer URL so
+// the OAuth endpoints can be appended without producing double slashes.
+func NormalizeIssuer(issuer string) string {
+	return strings.TrimRight(strings.TrimSpace(issuer), "/")
+}
 
 // Load reads the config from disk, applies defaults and environment overrides.
 // Environment variables take precedence over file values.
@@ -44,6 +85,7 @@ const DefaultWorkflowAPIURL = "https://devtools.api.cloud.ru/workflow/v1"
 //	EDS_API_KEY     - overrides api_key (shared across products)
 //	EDS_REPO_GIT_HOST - overrides git_host (Repo product)
 //	EDS_WF_API_URL    - overrides workflow_api_url (Workflow Studio product)
+//	EDS_IAM_URL       - overrides issuer (token auth only)
 func Load() (*Config, error) {
 	cfgPath, err := configPath()
 	if err != nil {
@@ -75,6 +117,16 @@ func Load() (*Config, error) {
 	if cfg.WorkflowAPIURL == "" {
 		cfg.WorkflowAPIURL = DefaultWorkflowAPIURL
 	}
+	if cfg.AuthType == "" {
+		cfg.AuthType = AuthTypeKey
+	}
+	if cfg.AuthType != AuthTypeKey && cfg.AuthType != AuthTypeToken {
+		return nil, fmt.Errorf("invalid auth_type %q in config (expected %q or %q)",
+			cfg.AuthType, AuthTypeKey, AuthTypeToken)
+	}
+	if cfg.Issuer == "" {
+		cfg.Issuer = DefaultIssuer
+	}
 
 	if v := os.Getenv("EDS_PROJECT_ID"); v != "" {
 		cfg.ProjectID = v
@@ -91,6 +143,10 @@ func Load() (*Config, error) {
 	if v := os.Getenv("EDS_WF_API_URL"); v != "" {
 		cfg.WorkflowAPIURL = v
 	}
+	if v := os.Getenv("EDS_IAM_URL"); v != "" {
+		cfg.Issuer = v
+	}
+	cfg.Issuer = NormalizeIssuer(cfg.Issuer)
 
 	return cfg, nil
 }
@@ -106,11 +162,44 @@ func (c *Config) Save() error {
 		return fmt.Errorf("create config dir: %w", err)
 	}
 
-	data, err := json.MarshalIndent(c, "", "  ") //nolint:gosec // config file intentionally stores API key
+	data, err := json.MarshalIndent(c, "", "  ") //nolint:gosec // config file intentionally stores credentials
 	if err != nil {
 		return fmt.Errorf("marshal config: %w", err)
 	}
 
+	if err := os.WriteFile(cfgPath, data, 0o600); err != nil {
+		return fmt.Errorf("write config %s: %w", cfgPath, err)
+	}
+	return nil
+}
+
+// SaveTokens persists only the token fields of an auto-refresh, leaving every
+// other on-disk setting untouched. In particular, values injected by EDS_*
+// environment variables or by one-off CLI flags must not be written back to
+// the config file just because a token happened to be refreshed.
+func SaveTokens(accessToken, refreshToken string, expiresAt time.Time) error {
+	cfgPath, err := configPath()
+	if err != nil {
+		return err
+	}
+
+	raw := make(map[string]any)
+	if data, err := os.ReadFile(cfgPath); err == nil {
+		if err := json.Unmarshal(data, &raw); err != nil {
+			return fmt.Errorf("parse config %s: %w", cfgPath, err)
+		}
+	} else if !os.IsNotExist(err) {
+		return fmt.Errorf("read config %s: %w", cfgPath, err)
+	}
+
+	raw["access_token"] = accessToken
+	raw["refresh_token"] = refreshToken
+	raw["expires_at"] = expiresAt
+
+	data, err := json.MarshalIndent(raw, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal config: %w", err)
+	}
 	if err := os.WriteFile(cfgPath, data, 0o600); err != nil {
 		return fmt.Errorf("write config %s: %w", cfgPath, err)
 	}
