@@ -27,6 +27,12 @@ jobs:
       - name: build
         run: make build
 
+      - name: validate npm wrapper
+        run: |
+          node --check npm/bin/eds.js
+          node --check npm/scripts/install.js
+          node --check npm/scripts/lib.js
+
       - name: validate GoReleaser config
         uses: goreleaser/goreleaser-action@v6
         with:

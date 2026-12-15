@@ -28,3 +28,22 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Must run after GoReleaser: the wrapper downloads the release assets.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Publish npm wrapper
+        working-directory: npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if npm view "@cloud-ru/eds@$VERSION" version >/dev/null 2>&1; then
+            echo "@cloud-ru/eds@$VERSION already published, skipping"
+            exit 0
+          fi
+          npm pkg set version="$VERSION"
+          npm publish --access public

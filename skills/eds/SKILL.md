@@ -156,6 +156,15 @@ eds version   # smoke-test
 The installer detects the platform (darwin/linux/windows × amd64/arm64),
 downloads the matching binary, and verifies it.
 
+**Via npx (Node.js 18+):**
+
+```bash
+npx -y @cloud-ru/eds@latest
+```
+
+The npm wrapper downloads the binary from the same GitHub Release and verifies
+its SHA-256 checksum. Use this when the sandbox has Node.js but no Go or curl.
+
 Supported platforms: **Linux + macOS + Windows** (developers locally + CI).
 
 ## Recipes

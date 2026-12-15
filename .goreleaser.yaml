@@ -41,7 +41,9 @@ snapshot:
   version_template: "{{ .Version }}-{{ .ShortCommit }}"
 
 release:
-  draft: true
+  # Public assets are required: the npx wrapper and install.sh fetch them
+  # from the published GitHub Release.
+  draft: false
 
 changelog:
   sort: asc

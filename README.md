@@ -25,6 +25,15 @@ iwr -useb https://raw.githubusercontent.com/cloud-ru/evolution-devservices-cli/m
 eds version
 ```
 
+### Via npx (no install, Node.js 18+)
+
+```bash
+npx -y @cloud-ru/eds@latest
+```
+
+The wrapper downloads the matching binary from the same GitHub Release and
+verifies its SHA-256 checksum against `checksums.txt`.
+
 ### Using Go
 
 ```bash
