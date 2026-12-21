@@ -32,6 +32,13 @@ go install github.com/cloud-ru/evolution-devservices-cli/cmd/eds@latest
 eds version
 ```
 
+### Using NPM
+
+```bash
+npm install -g --allow-scripts=@cloud-ru/cli-eds @cloud-ru/cli-eds
+eds version
+```
+
 ## Configuration
 
 The CLI looks for configuration in this order (later wins):
