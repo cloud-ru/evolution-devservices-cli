@@ -1,0 +1,18 @@
+{
+  "name": "cloud-ru-devtools",
+  "description": "Claude Code plugins for cloud.ru developer tools (Evolution DevServices CLI).",
+  "owner": {
+    "name": "cloud.ru",
+    "email": "opensource@cloud.ru",
+    "url": "https://cloud.ru"
+  },
+  "plugins": [
+    {
+      "name": "eds",
+      "source": "./plugins/eds",
+      "description": "Manage cloud.ru repositories, Workflow Studio applications, and managed databases via the eds CLI.",
+      "category": "development",
+      "tags": ["cloud.ru", "devtools", "repo", "workflow-studio", "deploy", "database"]
+    }
+  ]
+}

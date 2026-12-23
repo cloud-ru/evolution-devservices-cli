@@ -32,3 +32,20 @@ jobs:
         with:
           version: "~> v2"
           args: check
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check plugin skill copy is in sync
+        run: diff -q skills/eds/SKILL.md plugins/eds/skills/eds/SKILL.md
+
+      - name: Validate Claude Code plugin and marketplace
+        run: |
+          npx --yes @anthropic-ai/claude-code@latest plugin validate plugins/eds
+          npx --yes @anthropic-ai/claude-code@latest plugin validate .claude-plugin/marketplace.json
