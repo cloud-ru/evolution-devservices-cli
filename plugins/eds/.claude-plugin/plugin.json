@@ -1,0 +1,37 @@
+{
+  "name": "eds",
+  "displayName": "Evolution DevServices CLI",
+  "description": "Manage cloud.ru developer tools via the eds CLI: git repositories (eds repo), Workflow Studio deploy pipelines (eds wf app), and managed databases (eds wf db).",
+  "author": {
+    "name": "cloud.ru",
+    "email": "opensource@cloud.ru",
+    "url": "https://cloud.ru"
+  },
+  "homepage": "https://github.com/cloud-ru/evolution-devservices-cli",
+  "repository": "https://github.com/cloud-ru/evolution-devservices-cli",
+  "license": "Apache-2.0",
+  "keywords": ["cloud.ru", "devtools", "repo", "workflow-studio", "deploy", "database"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "cloud.ru API key",
+      "description": "API key sent as X-API-KEY to both Repo and Workflow Studio (stored in Claude Code's credential store).",
+      "sensitive": true
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Project ID",
+      "description": "cloud.ru developer tools project ID (EDS_PROJECT_ID)."
+    },
+    "repo_api_url": {
+      "type": "string",
+      "title": "Repo API URL (optional)",
+      "description": "Override the Repo API base URL, e.g. the dev environment https://devtools.dev.api.internal.cloud.ru/repo/api/v1. Defaults to production."
+    },
+    "wf_api_url": {
+      "type": "string",
+      "title": "Workflow Studio API URL (optional)",
+      "description": "Override the Workflow Studio API base URL. Defaults to production."
+    }
+  }
+}

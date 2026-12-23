@@ -142,6 +142,35 @@ Error: api error 404: {"error_msg":"404 Not Found"}
 See [`skills/eds/SKILL.md`](skills/eds/SKILL.md) for the canonical Agent Skills
 description that can be attached to an AI agent.
 
+### Claude Code plugin
+
+This repository is also a Claude Code plugin marketplace (`cloud-ru-devtools`)
+that packages the same skill as the `eds` plugin, with a `SessionStart` hook
+that saves the credentials you configure into `eds`' config file.
+
+Install `eds` once, then add the marketplace and install the plugin:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/cloud-ru/evolution-devservices-cli/main/scripts/install.sh | bash
+export PATH="$HOME/.local/bin:$PATH"
+
+claude plugin marketplace add cloud-ru/evolution-devservices-cli
+claude plugin install eds@cloud-ru-devtools
+claude plugin configure eds@cloud-ru-devtools --config api_key=<KEY> --config project_id=<PROJECT_ID>
+```
+
+`/plugin configure eds@cloud-ru-devtools` in a Claude Code session prompts
+for the API key (stored as a sensitive value in Claude Code's credential
+store), the project id, and optional Repo/Workflow Studio API URL overrides.
+On the next session start the plugin's hook runs
+`eds login --stdin` so `~/.config/eds/config.json` is populated without the
+key appearing in argv or output. The hook skips when `EDS_API_KEY`/
+`EDS_PROJECT_ID` are already set in the environment.
+
+Inside a Claude Code session use `/plugin marketplace add cloud-ru/evolution-devservices-cli`,
+`/plugin install eds@cloud-ru-devtools`, and `/plugin configure eds@cloud-ru-devtools`.
+See [`plugins/eds/README.md`](plugins/eds/README.md) for details.
+
 ## Workflow Studio (deploy & publish)
 
 Workflow Studio is a "developer tools" product on cloud.ru: it wires a

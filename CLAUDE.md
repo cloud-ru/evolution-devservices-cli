@@ -159,6 +159,16 @@ the API client and printer.
   config precedence and error-handling contract for AI agents. Keep this in
   sync with `cmd/` when commands/flags change, since agents rely on it
   verbatim.
+- `.claude-plugin/marketplace.json` + `plugins/eds/` — Claude Code plugin
+  marketplace (`cloud-ru-devtools`) listing the `eds` plugin. The plugin
+  bundles a copy of the skill at `plugins/eds/skills/eds/SKILL.md` (must stay
+  byte-identical to `skills/eds/SKILL.md`; enforced by the `plugin` CI job),
+  declares `userConfig` (`api_key`, `project_id`, optional `repo_api_url`/
+  `wf_api_url`) in `plugins/eds/.claude-plugin/plugin.json`, and runs
+  `plugins/eds/scripts/setup-eds.sh` on `SessionStart` to persist those values
+  via `eds login --stdin`. `version` is intentionally omitted so marketplace
+  users track commits rather than a pinned version; `claude plugin validate`
+  therefore runs non-strict in CI (it warns on the missing version).
 
 ## Conventions specific to this codebase
 
